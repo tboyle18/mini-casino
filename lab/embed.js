@@ -24,3 +24,6 @@ export const floor = () => import('./floor.js');
 
 // The title screen: the casino at night from across the parking lot (lab/title.js)
 export const title = () => import('./title.js');
+
+// The dealers who roast you (lab/dealer.js): buildDealer for a 3D scene, mountDealer for a small window
+export const dealer = () => import('./dealer.js');

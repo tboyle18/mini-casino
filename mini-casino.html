@@ -1693,6 +1693,129 @@
     .card.deal-in, .msg.pop, .sheet, .overlay, .stage, .auth-card { animation-duration: 1ms; }
     .card .inner { transition-duration: 1ms; }
   }
+
+  /* ================= The goofy side ================= */
+  /* The strip under the top bar on game screens: the dealer, his speech bubble, rage, drink */
+  .goof-row { flex: none; position: relative; z-index: 9; display: flex; align-items: center; gap: 8px; height: 58px; margin: 0 0 4px; }
+  .goof-row[hidden] { display: none; }
+  .gd-dealer { flex: none; width: 54px; height: 58px; display: grid; place-items: center; font-size: 34px; position: relative; }
+  .gd-dealer canvas { position: absolute; inset: -6px -4px 0; width: calc(100% + 8px) !important; height: calc(100% + 6px) !important; }
+  .gd-say { flex: 1; min-width: 0; position: relative; padding: 6px 9px; border-radius: 12px; background: #f6efdd; color: #2a2016; font: 700 12.5px/1.25 var(--font-body);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+  .gd-say:empty { visibility: hidden; }
+  .gd-say::before { content: ''; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; background: #f6efdd; transform: translateY(-50%) rotate(45deg); }
+  .gd-say.pop { animation: gd-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes gd-pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }
+  .gd-rage, .gd-sip, .gd-cig { appearance: none; border: 0; cursor: pointer; flex: none; color: var(--ink); background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); border-radius: 12px; }
+  .gd-rage { height: 44px; padding: 0 8px 0 6px; display: inline-flex; align-items: center; gap: 5px; position: relative; }
+  .gd-face { font-size: 22px; line-height: 1; }
+  .gd-col { display: flex; flex-direction: column; gap: 4px; width: 46px; }
+  .gd-rtxt { font: 800 10px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); text-align: left; }
+  .gd-meter { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+  .gd-meter i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #f2c14e, #ff7a59 60%, #ff3b3b); transition: width .5s; }
+  .gd-strikes { position: absolute; top: -6px; right: -4px; font: 900 11px/1 var(--font-display); color: #ff6b6b; text-shadow: 0 1px 2px #000; letter-spacing: 1px; }
+  .gd-rage.full { background: linear-gradient(#ff5a3c, #c4221a); box-shadow: 0 0 0 2px #ffb199, 0 0 18px rgba(255, 70, 40, .8); animation: gd-throb .7s ease-in-out infinite; }
+  .gd-rage.full .gd-rtxt { color: #fff; font-size: 11px; }
+  .gd-rage.full .gd-meter i { background: #fff; }
+  @keyframes gd-throb { 50% { transform: scale(1.07) rotate(-2deg); } }
+  .gd-sip { width: 44px; height: 44px; font-size: 22px; position: relative; display: grid; place-items: center; }
+  .gd-sip.empty { opacity: .55; }
+  .gd-sip b { position: absolute; bottom: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--gold); color: #2b2418; font: 800 10px/16px var(--font-display); }
+  .gd-sip b:empty { display: none; }
+  .gd-sip:active, .gd-rage:active, .gd-cig:active { transform: scale(.92); }
+  /* A candy cigarette: white stick, pink "lit" tip */
+  .gd-cig { width: 34px; height: 44px; display: grid; place-items: center; }
+  .gd-cig[hidden] { display: none; }
+  .gd-cig i { width: 24px; height: 5px; border-radius: 1px; background: linear-gradient(90deg, #fff 0 78%, #ff7fb0 78%); transform: rotate(-25deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+  /* The 3D blackjack table runs edge to edge: the strip floats over it, under the top bar */
+  html.bj3 .goof-row { position: fixed; top: calc(var(--safe-top) + var(--bar-h)); left: var(--gl); right: var(--gr); max-width: 520px; margin: 0 auto; }
+  html.bj3.goofy .t3-cam:not([hidden]) { top: calc(var(--safe-top) + var(--bar-h) + 66px); }
+  /* Effects over everything */
+  .goof-fx { position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden; }
+  .gfx-chip { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 4px dashed rgba(255, 255, 255, .85); box-shadow: 0 2px 4px rgba(0, 0, 0, .5); }
+  .gfx-card { position: absolute; width: 30px; height: 42px; border-radius: 4px; background: #fff; color: #111; font: 800 12px/42px var(--font-display); text-align: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+  .gfx-big { position: absolute; left: 50%; top: 42%; text-align: center; white-space: nowrap; }
+  .gfx-big b { display: block; font: 900 clamp(30px, 10.5vw, 46px)/1 var(--font-display); color: #ff4b2b; letter-spacing: .02em; -webkit-text-stroke: 2px #fff; text-shadow: 0 4px 0 #6b0d05, 0 0 30px rgba(255, 60, 30, .9); }
+  .gfx-big span { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(0, 0, 0, .75); color: #fff; font: 700 13px/1.2 var(--font-body); }
+  .gfx-sip { position: absolute; left: 50%; top: 46%; font-size: 90px; transform: translate(-50%, -50%); animation: gfx-sip 1.1s ease-out forwards; }
+  @keyframes gfx-sip { 0% { transform: translate(-50%, -30%) scale(.4) rotate(0); opacity: 0; } 25% { transform: translate(-50%, -50%) scale(1.1) rotate(-30deg); opacity: 1; } 60% { transform: translate(-50%, -50%) scale(1) rotate(-70deg); opacity: 1; } 100% { transform: translate(-50%, -80%) scale(.6) rotate(-80deg); opacity: 0; } }
+  .gfx-tint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 120px; mix-blend-mode: normal; }
+  .gfx-puff { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 70%); }
+  /* Security, too broke, level up */
+  .goof-over { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: max(16px, var(--safe-top)) 16px max(16px, var(--safe-bottom)); background: rgba(4, 3, 8, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .goof-over[hidden] { display: none; }
+  .go-card { position: relative; width: 100%; max-width: 380px; max-height: 100%; overflow: auto; padding: 22px 18px 16px; border-radius: 20px; text-align: center; background: linear-gradient(#1e1a14, #120f0b); border: 1px solid rgba(240, 230, 208, .2); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: 10px; animation: go-in .45s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes go-in { from { transform: translateY(30px) scale(.9); opacity: 0; } }
+  .go-card h2 { margin: 0; font: 900 26px/1.1 var(--font-display); }
+  .go-card p { margin: 0; color: var(--ink-2); }
+  .go-em { font-size: 64px; line-height: 1; }
+  .go-kick { font: 900 12px/1 var(--font-display); letter-spacing: .3em; color: #ff6b6b; }
+  .gban .go-card { border-color: rgba(255, 90, 90, .45); }
+  .go-wait { font: 700 14px/1.3 var(--font-mono); color: var(--ink-3) !important; }
+  .gk-opt { appearance: none; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 14px; text-align: left; color: var(--ink); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); font: inherit; }
+  .gk-opt > span:first-child { font-size: 28px; }
+  .gk-opt b { display: block; font-size: 15px; }
+  .gk-opt small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+  .gk-opt:disabled { opacity: .45; cursor: default; }
+  .gk-opt:not(:disabled):active { transform: scale(.98); }
+  .gk-dish-game { position: absolute; inset: 0; border-radius: 20px; background: #1d2c33; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .gk-dish-game[hidden] { display: none; }
+  .gk-dh { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+  .gk-dh span { font: 800 22px/1 var(--font-mono); color: #ffd76a; }
+  .gk-plates { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: center; justify-items: center; }
+  .plate { --dirt: 1; appearance: none; cursor: pointer; width: 92px; height: 92px; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 50%, #fafafa 0 44%, #e6e6e6 45% 47%, #fafafa 48%); position: relative; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); }
+  .plate::after { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: radial-gradient(circle at 30% 35%, #7a5a2e 0 14%, transparent 15%), radial-gradient(circle at 65% 60%, #6d8a2e 0 12%, transparent 13%), radial-gradient(circle at 45% 70%, #8a3a1e 0 9%, transparent 10%), radial-gradient(circle at 70% 30%, #5a4020 0 8%, transparent 9%); transition: opacity .15s; }
+  .plate[data-dirt="2"]::after { opacity: .6; } .plate[data-dirt="1"]::after { opacity: .3; } .plate[data-dirt="0"]::after { opacity: 0; }
+  .plate.clean { box-shadow: 0 0 0 3px #7ee2a8, 0 3px 8px rgba(0, 0, 0, .4); }
+  .plate:active { transform: scale(.94) rotate(8deg); }
+  .gl-n { font: 800 14px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .gl-roast { font-style: italic; }
+  /* Profile: your level */
+  .lv-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .lv-n { font: 800 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .lv-title { font: 900 21px/1.15 var(--font-display); color: var(--gold); }
+  .lv-bar { height: 8px; margin: 10px 0 6px; border-radius: 4px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+  .lv-fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold), #ff9f5a); }
+  .lv-roast { margin: 8px 0 0; font-style: italic; color: var(--ink-2); }
+  /* Stats: the emotional damage report */
+  .rg-sub { margin: 2px 0 8px; }
+  .rg-chart { position: relative; }
+  .rg-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .rg-grid { stroke: rgba(255, 255, 255, .1); stroke-width: 1; }
+  .rg-ax { fill: rgba(245, 240, 227, .5); font: 600 10px var(--font-body); }
+  .rg-line { fill: none; stroke: #ff7a59; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .rg-flip path { stroke: #ff7a59; stroke-width: 2.4; stroke-linecap: round; }
+  .rg-ring { fill: #123b29; stroke: #123b29; stroke-width: 2; }
+  .rg-cross { stroke: rgba(255, 255, 255, .35); stroke-width: 1; }
+  .rg-dot { fill: #ff7a59; stroke: #123b29; stroke-width: 2; }
+  .rg-tip { position: absolute; top: -8px; width: 150px; padding: 5px 8px; border-radius: 8px; background: rgba(0, 0, 0, .85); color: #fff; font: 700 12px/1.3 var(--font-body); text-align: center; pointer-events: none; }
+  .rg-empty { padding: 26px 0; text-align: center; }
+  .rg-row { margin-top: 10px; }
+  /* Home: the bar */
+  .bar-tile { appearance: none; cursor: pointer; display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border-radius: 18px; text-align: left; color: var(--ink); font: inherit;
+    background: linear-gradient(135deg, #3a1450, #1b0b2a); border: 1px solid rgba(255, 120, 220, .35); box-shadow: 0 0 22px rgba(200, 60, 255, .15) inset; }
+  .bar-tile .bt-em { font-size: 40px; }
+  .bar-tile b { display: block; font: 900 19px/1.1 var(--font-display); color: #ff9fd6; text-shadow: 0 0 10px rgba(255, 80, 170, .6); }
+  .bar-tile .bt-body span { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+  .bar-tile .bt-go { margin-left: auto; font-size: 26px; color: #ff9fd6; }
+  .bar-tile:active { transform: scale(.99); }
+  /* The bar page */
+  .bar-keep { display: flex; align-items: center; gap: 12px; }
+  .bk-em { font-size: 52px; }
+  .bk-say { flex: 1; margin: 0; padding: 10px 12px; border-radius: 14px; background: #f6efdd; color: #2a2016; font: 700 14px/1.35 var(--font-body); position: relative; }
+  .bk-say::before { content: ''; position: absolute; left: -6px; top: 50%; width: 12px; height: 12px; background: #f6efdd; transform: translateY(-50%) rotate(45deg); }
+  .bar-hand h2 { margin: 0 0 6px; }
+  #bar-hand { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
+  .bar-menu { display: flex; flex-direction: column; gap: 8px; }
+  .bar-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .08); }
+  .bi-em { font-size: 34px; flex: none; width: 42px; text-align: center; }
+  .bi-body { flex: 1; min-width: 0; }
+  .bi-body b { font-size: 16px; }
+  .bi-body p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+  .bi-meta { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .bi-meta:empty { display: none; }
+  .bi-btns { flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .bi-btns .btn { min-width: 76px; }
 </style>
 
 <div class="wrap" id="app">
@@ -1714,6 +1837,15 @@
       </div>
     </div>
   </header>
+
+  <!-- The goofy strip on game screens: the dealer, what he says, your rage, your drink -->
+  <div class="goof-row" id="goof-row" hidden>
+    <div class="gd-dealer" id="gd-dealer" aria-hidden="true"></div>
+    <div class="gd-say" id="gd-say" aria-live="polite"></div>
+    <button class="gd-rage" id="gd-rage"><span class="gd-face" id="gd-rage-face" aria-hidden="true">🙂</span><span class="gd-col"><span class="gd-rtxt" id="gd-rage-txt">Rage</span><span class="gd-meter" aria-hidden="true"><i id="gd-rage-fill"></i></span></span><span class="gd-strikes" id="gd-strikes"></span></button>
+    <button class="gd-cig" id="gd-cig" hidden aria-label="Puff a candy cigarette"><i aria-hidden="true"></i></button>
+    <button class="gd-sip" id="gd-sip"><span id="gd-sip-em" aria-hidden="true">🫙</span><b id="gd-sip-n"></b></button>
+  </div>
 
   <!-- ================= Casino (home tab) ================= -->
   <section class="view home" id="home" hidden>
@@ -1745,7 +1877,19 @@
     <div class="tiles" id="tiles"></div>
     <div class="section-label" id="arcade">Arcade</div>
     <div class="tiles arcade-tiles" id="arcade-tiles"></div>
+    <div class="section-label">After hours</div>
+    <button class="bar-tile" id="bar-tile"><span class="bt-em" aria-hidden="true">🍸</span><span class="bt-body"><b>The Bar</b><span>Battery Acid, Pond Water and Candy Cigarettes. Sip while you play.</span></span><span class="bt-go" aria-hidden="true">›</span></button>
     <div class="home-foot">Play money only · 18+ · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+  </section>
+
+  <!-- ================= The bar ================= -->
+  <section class="view bar-view" id="bar-view" hidden>
+    <div class="page-head"><h1>The Bar</h1><p>Est. never. No refunds. No health inspector.</p></div>
+    <div class="bar-keep"><div class="bk-em" aria-hidden="true">🧟</div><p class="bk-say" id="bar-say"></p></div>
+    <div class="lcard bar-hand"><h2>In hand</h2><div id="bar-hand"></div></div>
+    <div class="section-label">The menu</div>
+    <div class="bar-menu" id="bar-menu"></div>
+    <p class="fine center">Play money only. Nothing here is real, drinkable or a good idea.</p>
   </section>
 
   <!-- ================= Arcade game (Duck Drop, Duck Rocket) ================= -->
@@ -1822,6 +1966,12 @@
   <!-- ================= Profile tab ================= -->
   <section class="view" id="profile-view" hidden>
     <div class="tab-head"><h1>Profile</h1></div>
+    <div class="lcard lv-card" id="pf-level">
+      <div class="lv-top"><span class="lv-n"></span><span class="lv-title"></span></div>
+      <div class="lv-bar" aria-hidden="true"><i class="lv-fill"></i></div>
+      <div class="lv-xp fine"></div>
+      <p class="lv-roast"></p>
+    </div>
     <div class="lcard">
       <h2 id="acct-title">Your account</h2>
       <div class="account" id="account"></div>
@@ -1908,6 +2058,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2M18.5 8v6M15.5 11h6"/></svg>
         Invite friends
       </button>
+    </div>
+    <div class="lcard rg-card" id="st-rage">
+      <div class="sc-head"><h2>Emotional damage report</h2><span class="sc-net" id="rg-now"></span></div>
+      <p class="fine rg-sub">Your rage over your last rounds. ✕ marks a flipped table.</p>
+      <div class="rg-chart" id="rg-chart"></div>
+      <div class="sh-row rg-row">
+        <div><b id="rg-flips">0</b><span>Tables flipped</span></div>
+        <div><b id="rg-bans">0</b><span>Times kicked out</span></div>
+        <div><b id="rg-sips">0</b><span>Questionable sips</span></div>
+      </div>
     </div>
     <div class="stat-hero">
       <div class="sh-label">Net winnings</div>
@@ -2963,6 +3123,47 @@
   <button class="tab" data-tab="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>Profile</span></button>
 </nav>
 
+<!-- The goofy side's overlays: flying chips, Security, too broke, level up -->
+<div class="goof-fx" id="goof-fx" aria-hidden="true"></div>
+<div class="goof-over gban" id="goof-ban" role="dialog" aria-modal="true" aria-labelledby="gb-h" hidden>
+  <div class="go-card">
+    <div class="go-em" aria-hidden="true">💂</div>
+    <div class="go-kick">SECURITY</div>
+    <h2 id="gb-h">You’re kicked out</h2>
+    <p id="gb-line"></p>
+    <button class="btn primary block" id="gb-bribe"></button>
+    <p class="fine" id="gb-bribe-sub"></p>
+    <button class="btn block" id="gb-stache" hidden>🥸 Wear the fake mustache</button>
+    <p class="go-wait" id="gb-wait"></p>
+    <button class="linkbtn" id="gb-leave">Back to the catalog</button>
+  </div>
+</div>
+<div class="goof-over gbroke" id="goof-broke" role="dialog" aria-modal="true" aria-labelledby="gk-h" hidden>
+  <div class="go-card">
+    <div class="go-em" aria-hidden="true">💸</div>
+    <h2 id="gk-h">Too broke to play</h2>
+    <p>You have <b id="gk-amt">$0</b>. The dealer is laughing at you. Pick your shame:</p>
+    <button class="btn primary block" id="gk-bonus" hidden>Collect today’s $1,000</button>
+    <button class="gk-opt" id="gk-dishes"><span aria-hidden="true">🍽️</span><span><b>Wash dishes in the kitchen</b><small></small></span></button>
+    <button class="gk-opt" id="gk-coins"><span aria-hidden="true">🎰</span><span><b>Search under the slot machines</b><small></small></span></button>
+    <button class="gk-opt" id="gk-shoes"><span aria-hidden="true">👟</span><span><b>Sell your shoes</b><small></small></span></button>
+    <button class="linkbtn" id="gk-leave">Back to the catalog</button>
+    <div class="gk-dish-game" id="gk-dish-game" hidden>
+      <div class="gk-dh"><b>Scrub every plate!</b><span id="gk-timer">0:15</span></div>
+      <div class="gk-plates" id="gk-plates"></div>
+    </div>
+  </div>
+</div>
+<div class="goof-over glvl" id="goof-lvl" role="dialog" aria-modal="true" aria-labelledby="gl-title" hidden>
+  <div class="go-card">
+    <div class="go-em" aria-hidden="true">📉</div>
+    <div class="go-kick">LEVEL UP</div>
+    <div class="gl-n" id="gl-n"></div>
+    <h2 id="gl-title"></h2>
+    <p class="gl-roast" id="gl-roast"></p>
+    <button class="btn primary block" id="gl-ok">Thanks, I guess</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -2979,7 +3180,7 @@ const TEXT_VS = '︎';
 const SOLO_ID = 'solo';
 const WALLET_MAX = 1e15;              // the vault's idea of infinity
 // Which tab each screen belongs to (games have none: they hide the nav bar), and the tabs themselves
-const TAB_OF = { home: 'casino', lobby: 'casino', stats: 'stats', history: 'stats', profile: 'profile', learn: 'profile', settings: 'profile', account: 'profile' };
+const TAB_OF = { home: 'casino', lobby: 'casino', bar: 'casino', stats: 'stats', history: 'stats', profile: 'profile', learn: 'profile', settings: 'profile', account: 'profile' };
 const TAB_HOME = new Set(['home', 'stats', 'profile']);
 // The pages the 2D casino and the 3D floor share. Opened from the floor (app.hub), they lead
 // back to the floor instead of showing the 2D tab bar.
@@ -3038,6 +3239,8 @@ const ui = {
   backLabel: $('back-label'), barTitle: $('bar-title'), tableTools: $('table-tools'),
   homeWallet: $('home-wallet'), dailyLine: $('daily-line'), dailyBtn: $('daily-btn'),
   gateView: $('gate-view'), gateIn: $('gate-in'), gateUp: $('gate-up'), gateLearn: $('gate-learn'),
+  goofRow: $('goof-row'), gdDealer: $('gd-dealer'), gdSay: $('gd-say'), gdRage: $('gd-rage'), gdRageFace: $('gd-rage-face'), gdRageFill: $('gd-rage-fill'), gdRageTxt: $('gd-rage-txt'),
+  gdStrikes: $('gd-strikes'), gdCig: $('gd-cig'), gdSip: $('gd-sip'), gdSipEm: $('gd-sip-em'), gdSipN: $('gd-sip-n'), goofFx: $('goof-fx'), goofBan: $('goof-ban'), goofBroke: $('goof-broke'), goofLvl: $('goof-lvl'), barView: $('bar-view'),
   floorView: $('floor-view'), flGo: $('fl-go'), flAcct: $('fl-acct'), flAv: $('fl-av'), flLb: $('fl-lb'), flSheet: $('fl-sheet'), flSheetDialog: $('fl-sheet-dialog'), flSheetBody: $('fl-sheet-body'), flSheetClose: $('fl-sheet-close'), flStage: $('fl-stage'), flWelcome: $('fl-welcome'), flGuest: $('fl-guest'), flSignin: $('fl-signin'), flInfo: $('fl-info'), flControls: $('fl-controls'),
 
   arcadeGameView: $('arcadegame-view'), agStage: $('ag-stage'), agInfo: $('ag-info'), agChips: $('ag-chips'), agControls: $('ag-controls'), agLow: $('ag-low'),
@@ -3198,7 +3401,7 @@ function buzz(pattern) {
 }
 window.mcBuzz = buzz;   // the 3D games (lab/shared.js) buzz through here too
 function syncLock() {
-  const open = !ui.auth.hidden || !ui.chipsPanel.hidden || !ui.invitePanel.hidden || !ui.rStage.hidden || !ui.flSheet.hidden;
+  const open = !ui.auth.hidden || !ui.chipsPanel.hidden || !ui.invitePanel.hidden || !ui.rStage.hidden || !ui.flSheet.hidden || !ui.goofBan.hidden || !ui.goofBroke.hidden || !ui.goofLvl.hidden;
   document.body.classList.toggle('locked', open);
 }
 function inviteURL(code) {
@@ -3233,6 +3436,7 @@ function route() {
   else if (h === 'threecard') target = { view: 'threecard', code: '' };
   else if (h === 'reddog') target = { view: 'reddog', code: '' };
   else if (h === 'learn') target = { view: 'learn', code: '' };
+  else if (h === 'bar') target = { view: 'bar', code: '' };
   else if (/^play-[a-z]+$/.test(h) && FLOOR_GO[h.slice(5)]) target = { view: 'floor', code: h.slice(5) };   // a game's 3D lobby
   else if (/^learn-[a-z]+$/.test(h)) target = { view: 'learn', code: h.slice(6) };
   else if (/^table-[a-z0-9]{4,12}$/.test(h)) target = { view: 'table', code: h.slice(6) };
@@ -3692,6 +3896,7 @@ function walletFrom(d) {
   wallet.real = d.balance;
   if (Array.isArray(d.log)) wallet.log = d.log.filter(e => e && Number.isFinite(e.a)).slice(0, 200);
   if (typeof d.daily === 'string' && d.daily > daily.day) daily.day = d.daily;
+  goofFromWallet(d);
   wallet.ready = true;
   walletShow();
 }
@@ -4226,6 +4431,7 @@ function freshStats() {
     cr: { hands: 0, won: 0, lost: 0, wagered: 0, net: 0, biggest: 0, best: 0 },
     streak: 0, best: 0,
     seen: [],
+    goof: freshGoof(),   // rage, strikes, levels and your drink (the goofy side)
   };
 }
 const stats = freshStats();
@@ -4255,6 +4461,7 @@ function statsLoad(d) {
   f.streak = finite(d.streak);
   f.best = finite(d.best);
   if (Array.isArray(d.seen)) f.seen = d.seen.filter(x => typeof x === 'string').slice(-200);
+  f.goof = goofLoad(d.goof);
   Object.assign(stats, f);
 }
 function statsSave() {
@@ -4265,6 +4472,7 @@ function statsSave() {
 function statsStreak(net) {
   if (net > 0) { stats.streak++; stats.best = Math.max(stats.best, stats.streak); }
   else if (net < 0) stats.streak = 0;
+  goofRound(net);   // rage, XP and the dealer's opinion
 }
 function recordRoulette(result, wagered, payout) {
   const r = stats.rl;
@@ -7387,10 +7595,620 @@ function totalText(cards, showSoft) {
   return String(total);
 }
 
+/* ================= The goofy side =================
+   Rage builds as you lose; at full rage you can flip the table. Three flips and Security walks
+   you out (bribe the guard, wear a fake mustache, or wait). Every round earns XP toward levels
+   whose titles get more insulting. At $0 the casino tells you you're too broke, with a few
+   undignified ways back in. The bar sells drinks nobody should drink; sip one while you play.
+   Rage, strikes, levels and sips live in stats.goof (synced with your stats); anything that
+   costs or pays play money goes through /api/goof (src/goof.js). */
+const BAR_ITEMS = {
+  'battery-acid': { name: 'Battery Acid', em: '🔋', price: 25, kind: 'drink', sips: 5, rage: 15, fx: 'zap', blurb: 'Tastes like licking a 9-volt. Takes the edge off.',
+    lines: ['*bzzt*. Your fillings are humming.', 'Your tongue went numb. Rage went down.', 'You can taste the voltage.', 'Double A. Delicious.'] },
+  sludge: { name: 'Acidic Sludge', em: '🧪', price: 15, kind: 'drink', sips: 4, rage: 10, fx: 'green', blurb: 'Bright green. Slightly bubbling. Served in a beaker.',
+    lines: ['It bubbled on the way down.', 'You feel radioactive. In a good way.', 'The glass is melting a little.', 'Notes of pool chlorine.'] },
+  'expired-milk': { name: 'Expired Milk Shot', em: '🥛', price: 5, kind: 'drink', sips: 1, rage: 5, fx: 'green', blurb: 'Best before last March. One gulp.',
+    lines: ['That was chunky.'] },
+  'jet-fuel': { name: 'Jet Fuel Espresso', em: '☕', price: 40, kind: 'drink', sips: 3, rage: 12, fx: 'shake', blurb: 'Cleared for takeoff. Do not operate heavy machinery.',
+    lines: ['You can hear colours now.', 'Your eyelids are vibrating.', 'You just blinked in Morse code.'] },
+  'liquid-regret': { name: 'Liquid Regret', em: '🍷', price: 60, kind: 'drink', sips: 2, rage: 60, fx: 'sad', blurb: 'Full-bodied, with notes of rent money and poor choices.',
+    lines: ['Notes of rent money. You feel calm. And sad.', 'A single violin plays somewhere.'] },
+  'pond-water': { name: 'Pond Water Spritzer', em: '🐸', price: 10, kind: 'drink', sips: 6, rage: 6, fx: 'frog', blurb: 'Locally sourced. Something in it moved.',
+    lines: ['Something in it moved.', 'Ribbit.', 'Crunchy?', 'A tadpole waved at you.'] },
+  'candy-cigs': { name: 'Candy Cigarettes', em: '🍬', price: 20, kind: 'cig', puffs: 10, rage: 8, blurb: 'A pack of ten. You look so cool. They are chalk.',
+    lines: ['*chalky inhale*. So cool.', 'You blow out nothing. Iconic.', 'You know these are candy, right?', 'Very noir of you.', 'The dealer is impressed. (He isn’t.)'] },
+  mustache: { name: 'Fake Mustache', em: '🥸', price: 100, kind: 'mustache', blurb: 'A flawless disguise. Gets you past Security once.' },
+  'rabbit-foot': { name: '“Lucky” Rabbit’s Foot', em: '🐾', price: 77, kind: 'foot', blurb: 'Does absolutely nothing. We checked. Carry it anyway.' },
+};
+const BAR_ORDER = ['battery-acid', 'sludge', 'pond-water', 'jet-fuel', 'liquid-regret', 'expired-milk', 'candy-cigs', 'mustache', 'rabbit-foot'];
+
+// Levels: the more you play, the worse it sounds
+const LEVELS = [
+  ['Tourist', 'Welcome! Keep your hands where we can see them.'],
+  ['Feeling Lucky', 'You’re not. But it’s cute that you think so.'],
+  ['Casual Degenerate', 'You’ve been here long enough to have a favourite chair.'],
+  ['Mildly Concerning', 'Your bank called. They sounded worried.'],
+  ['“Just One More”', 'You said that forty hands ago.'],
+  ['Dealer Knows Your Name', 'Not in a good way.'],
+  ['Professional Loss Chaser', 'If losing were a sport you’d be sponsored.'],
+  ['Banned From Two Applebee’s', 'And now you’re here. Bold.'],
+  ['Owes the Duck Money', 'The duck remembers. The duck always remembers.'],
+  ['Lives in the Parking Lot', 'Your car has a doormat now.'],
+  ['Family Intervention Pending', 'They booked the room. There will be a slideshow.'],
+  ['The Slot Machines’ Emotional Support', 'They light up when you walk in. Nobody else does.'],
+  ['Ghost of Rent Money', 'Your landlord lights a candle for you.'],
+  ['Legally Part of the Furniture', 'We’ve started dusting you.'],
+  ['Should Probably Touch Grass', 'Grass has filed a missing person report.'],
+  ['Casino Folklore', 'Dealers tell stories about you to scare the new hires.'],
+  ['Final Boss of Bad Decisions', 'There’s nowhere left to go but down. Literally.'],
+];
+const levelXP = n => 50 * n * (n - 1);   // XP needed to reach level n
+function goofLevel(xp) {
+  let n = 1;
+  while (levelXP(n + 1) <= xp) n++;
+  const i = Math.min(n, LEVELS.length) - 1;
+  const title = n > LEVELS.length ? `${LEVELS[i][0]} ${'+'.repeat(Math.min(5, n - LEVELS.length))}` : LEVELS[i][0];
+  return { n, title, roast: LEVELS[i][1], from: levelXP(n), to: levelXP(n + 1) };
+}
+
+// What the dealer says
+const ROAST = {
+  loss: ['Ooh. Unlucky. Or bad. Probably bad.', 'Thanks for the donation.', 'The house says thank you.', 'Have you tried winning?', 'Bold strategy. Didn’t work.', 'Your money looks happier over here.', 'I’ve seen pigeons play better.', 'That was painful to watch. Again?'],
+  streak: ['That’s {n} in a row. Is this a bit?', '{n} straight losses. You should stream this.', 'Losing streak: {n}. I’m impressed, honestly.', 'Have you considered a different hobby? {n} in a row.'],
+  win: ['Fine. Take it. Don’t get used to it.', 'Even a broken clock.', 'Beginner’s luck. Still a beginner.', 'Enjoy it. It’s coming back to me.', 'Huh. Didn’t see that coming. Neither did you.'],
+  push: ['Nothing happened. Like your career.', 'A tie. How very you.'],
+  full: ['You look like you want to flip something.', 'Go on. Flip it. I dare you.', 'Your face is doing a thing. Flip the table, champ.'],
+  flip: ['WOW. Okay. Security’s watching now.', 'Real mature. Strike {n}.', 'I’m telling Security. Strike {n}.', 'You owe me a new table. Strike {n}.'],
+  sip: ['Is that… battery acid?', 'Classy.', 'Drink responsibly. Or don’t. I’m not your dad.', 'You’re going to regret that sip.'],
+  broke: ['You’re broke. Like, actually broke.', 'Zero dollars. I’m almost sad for you.'],
+  hello: ['Oh. It’s you again.', 'Back for more punishment?', 'Look who crawled back.', 'Sit. Lose. Repeat.', 'Your usual seat is warm. Somehow.'],
+  foot: ['The rabbit’s foot did nothing. As advertised.', 'Should’ve rubbed the foot harder.'],
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = list => list[Math.floor(Math.random() * list.length)];
+
+function freshGoof() {
+  return { xp: 0, rage: 0, rageAt: 0, strikes: 0, ban: 0, flips: 0, bans: 0, bribes: 0, sips: 0, lossRun: 0, log: [], drink: null, cig: 0, foot: false };
+}
+function goofLoad(d) {
+  const g = freshGoof();
+  if (!d || typeof d !== 'object') return g;
+  for (const k of ['xp', 'rage', 'rageAt', 'strikes', 'ban', 'flips', 'bans', 'bribes', 'sips', 'lossRun', 'cig']) g[k] = finite(d[k]);
+  g.rage = Math.max(0, Math.min(100, g.rage));
+  g.strikes = Math.max(0, Math.min(2, g.strikes));
+  g.foot = !!d.foot;
+  if (d.drink && BAR_ITEMS[d.drink.id] && BAR_ITEMS[d.drink.id].kind === 'drink' && d.drink.sips > 0) g.drink = { id: d.drink.id, sips: Math.min(20, Math.floor(d.drink.sips)) };
+  if (Array.isArray(d.log)) g.log = d.log.filter(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])).slice(-120).map(p => [p[0], Math.max(0, Math.min(100, p[1])), p[2] ? 1 : 0]);
+  return g;
+}
+const goof = () => stats.goof;
+// What the server keeps: bar items not opened yet, the guard's price, dishes and coins
+const goofSrv = { inv: {}, bribe: 250, bribes: 0, day: '', dishes: 0, coinsAt: 0, shoes: '' };
+function goofFromWallet(d) { if (d && d.goof && typeof d.goof === 'object') Object.assign(goofSrv, d.goof); }
+
+/* ---------- Rage ---------- */
+// Rage cools off by itself: 2 points a minute
+function rageNow() {
+  const g = goof();
+  if (!g.rageAt) return g.rage;
+  const cooled = Math.floor((Date.now() - g.rageAt) / 30000);
+  return Math.max(0, g.rage - cooled);
+}
+function rageSet(v, flip) {
+  const g = goof();
+  g.rage = Math.max(0, Math.min(100, Math.round(v)));
+  g.rageAt = Date.now();
+  g.log.push([g.rageAt, g.rage, flip ? 1 : 0]);
+  if (g.log.length > 120) g.log.splice(0, g.log.length - 120);
+}
+const rageFace = r => (r >= 100 ? '🤬' : r >= 75 ? '😡' : r >= 50 ? '😠' : r >= 25 ? '😒' : '🙂');
+const goofBanned = () => goof().ban > Date.now();
+
+// Every round at every game ends here (statsStreak)
+function goofRound(net) {
+  if (!signedIn()) return;
+  const g = goof();
+  const before = goofLevel(g.xp).n;
+  let r = rageNow();
+  if (net < 0) {
+    g.lossRun++;
+    r += 14 + Math.min(24, (g.lossRun - 1) * 6);
+    g.xp += 15;
+  } else if (net > 0) {
+    g.lossRun = 0;
+    r -= 10;
+    g.xp += 10;
+  } else g.xp += 5;
+  const wasFull = rageNow() >= 100;
+  rageSet(r);
+  // The dealer has thoughts
+  if (g.rage >= 100 && !wasFull) dealerSay(pick(ROAST.full), 'mad');
+  else if (net < 0 && g.foot && Math.random() < 0.2) dealerSay(pick(ROAST.foot));
+  else if (net < 0 && g.lossRun >= 3) dealerSay(pick(ROAST.streak).replace('{n}', g.lossRun), 'laugh');
+  else if (net < 0) dealerSay(pick(ROAST.loss), 'laugh');
+  else if (net > 0) dealerSay(pick(ROAST.win), 'shock');
+  else dealerSay(pick(ROAST.push));
+  const after = goofLevel(g.xp);
+  if (after.n > before) setTimeout(() => levelUp(after), 1400);
+  clearTimeout(goofRound.t);
+  goofRound.t = setTimeout(() => brokeCheck(true), 2200);   // after the result has shown
+  goofRender();
+}
+
+/* ---------- The strip on game screens: the dealer, what he says, rage, your drink ---------- */
+const dealer = { inst: null, loading: false, token: 0, mood: '', lineAt: 0 };
+function dealerSay(text, mood = 'talk') {
+  ui.gdSay.textContent = text;
+  ui.gdSay.classList.remove('pop');
+  void ui.gdSay.offsetWidth;
+  ui.gdSay.classList.add('pop');
+  dealer.lineAt = Date.now();
+  if (dealer.inst && dealer.inst.react) dealer.inst.react(mood);
+}
+function goofShows() {
+  const v = app.view;
+  return GAME_VIEWS.has(v) && signedIn() && !(cloud.ready && !signedIn());
+}
+function goofRender() {
+  const on = goofShows();
+  ui.goofRow.hidden = !on;
+  document.documentElement.classList.toggle('goofy', on);
+  if (!on) { dealerDrop(); goofOverlays(); return; }
+  const r = rageNow(), g = goof();
+  const full = r >= 100;
+  ui.gdRage.classList.toggle('full', full);
+  ui.gdRageFace.textContent = rageFace(r);
+  ui.gdRageFill.style.width = r + '%';
+  ui.gdRageTxt.textContent = full ? 'FLIP IT' : 'Rage';
+  ui.gdRage.setAttribute('aria-label', full ? 'Rage is full: flip the table' : `Rage ${r} out of 100`);
+  const d = g.drink && BAR_ITEMS[g.drink.id];
+  ui.gdSipEm.textContent = d ? d.em : '🫙';
+  ui.gdSip.classList.toggle('empty', !d);
+  ui.gdSipN.textContent = d ? g.drink.sips : '';
+  ui.gdSip.setAttribute('aria-label', d ? `Sip your ${d.name} (${g.drink.sips} left)` : 'No drink equipped');
+  ui.gdCig.hidden = !(g.cig > 0);
+  ui.gdStrikes.textContent = g.strikes ? '✕'.repeat(g.strikes) : '';
+  ui.gdStrikes.setAttribute('aria-label', g.strikes ? `${g.strikes} of 3 strikes` : '');
+  dealerEnsure();
+  goofOverlays();
+}
+// A small 3D window with the game's dealer in it (lab/dealer.js)
+const DEALER_OF = { table: 'gary', roulette: 'vlad', poker: 'unit', baccarat: 'duchess', war: 'gary', threecard: 'duchess', reddog: 'vlad', arcadegame: 'unit' };
+async function dealerEnsure() {
+  const who = DEALER_OF[app.view] || 'gary';
+  if (dealer.inst && dealer.inst.who === who) return;
+  if (dealer.loading) return;
+  dealerDrop();
+  const mine = ++dealer.token;
+  dealer.loading = true;
+  try {
+    const mod = await import('/lab/embed.js');
+    const d = await mod.dealer();
+    if (mine !== dealer.token) return;
+    const inst = await d.mountDealer(ui.gdDealer, { who });
+    if (mine !== dealer.token) { inst.dispose(); return; }
+    inst.who = who;
+    dealer.inst = inst;
+    if (Date.now() - dealer.lineAt > 60000) dealerSay(pick(ROAST.hello));
+  } catch (e) {
+    ui.gdDealer.textContent = '🤵';   // no 3D here: a stand-in
+  } finally {
+    if (mine === dealer.token) dealer.loading = false;
+  }
+}
+function dealerDrop() {
+  dealer.token++;
+  dealer.loading = false;
+  if (dealer.inst) { try { dealer.inst.dispose(); } catch (e) { /* gone */ } dealer.inst = null; }
+  ui.gdDealer.textContent = '';
+}
+
+/* ---------- Sips and puffs ---------- */
+function goofSip() {
+  const g = goof(), d = g.drink && BAR_ITEMS[g.drink.id];
+  if (!d) { toast('No drink equipped. The bar’s on the Casino tab.'); buzz(4); return; }
+  g.drink.sips--;
+  g.sips++;
+  rageSet(rageNow() - d.rage);
+  const last = g.drink.sips <= 0;
+  if (last) g.drink = null;
+  statsSave();
+  buzz(10);
+  sipFx(d.fx, d.em);
+  dealerSay(last ? `${pick(d.lines)} …and it’s empty.` : pick(Math.random() < 0.3 ? ROAST.sip : d.lines), 'shock');
+  goofRender();
+}
+function goofPuff() {
+  const g = goof(), c = BAR_ITEMS['candy-cigs'];
+  if (!(g.cig > 0)) return;
+  g.cig--;
+  rageSet(rageNow() - c.rage);
+  statsSave();
+  buzz(6);
+  puffFx();
+  dealerSay(g.cig ? pick(c.lines) : 'That was your last candy cigarette. Tragic.');
+  goofRender();
+}
+function sipFx(fx, em) {
+  const layer = ui.goofFx;
+  const s = document.createElement('div');
+  s.className = 'gfx-sip';
+  s.textContent = em;
+  layer.appendChild(s);
+  setTimeout(() => s.remove(), 1200);
+  const root = document.documentElement;
+  if (fx === 'shake') root.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-4px,2px)' }, { transform: 'translate(4px,-2px)' }, { transform: 'translate(-3px,-1px)' }, { transform: 'translate(0,0)' }], { duration: 160, iterations: 8 });
+  const tint = { zap: 'rgba(255,255,140,.5)', green: 'rgba(90,255,90,.28)', sad: 'rgba(40,60,160,.35)', frog: 'rgba(60,160,60,.3)' }[fx];
+  if (tint) {
+    const t = document.createElement('div');
+    t.className = 'gfx-tint';
+    t.style.background = tint;
+    if (fx === 'sad') t.textContent = '🎻';
+    if (fx === 'frog') t.textContent = '🐸';
+    layer.appendChild(t);
+    t.animate([{ opacity: 0 }, { opacity: 1, offset: fx === 'zap' ? 0.1 : 0.3 }, { opacity: 0 }], { duration: fx === 'zap' ? 500 : 2200, easing: 'ease-out' }).onfinish = () => t.remove();
+  }
+}
+function puffFx() {
+  for (let i = 0; i < 5; i++) {
+    const p = document.createElement('div');
+    p.className = 'gfx-puff';
+    const r = ui.gdCig.getBoundingClientRect();
+    p.style.left = r.left + r.width / 2 + 'px';
+    p.style.top = r.top + 'px';
+    ui.goofFx.appendChild(p);
+    p.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 0.9 }, { transform: `translate(${-50 + (Math.random() * 60 - 30)}%, -${60 + i * 14}px) scale(${1.4 + i * 0.3})`, opacity: 0 }], { duration: 1100 + i * 120, delay: i * 70, easing: 'ease-out', fill: 'backwards' }).onfinish = () => p.remove();
+  }
+}
+
+/* ---------- Flipping the table ---------- */
+let flipping = false;
+async function goofFlip() {
+  if (flipping) return;
+  if (rageNow() < 100) { toast(`Rage ${rageNow()}%. Keep losing and you can flip the table.`); buzz(4); return; }
+  flipping = true;
+  const g = goof();
+  g.flips++;
+  g.strikes++;
+  const strike = g.strikes;
+  const out = strike >= 3;
+  if (out) { g.strikes = 0; g.bans++; g.ban = Date.now() + 10 * 60 * 1000; }
+  rageSet(25, true);
+  g.lossRun = 0;
+  statsSave();
+  buzz([30, 40, 60, 40, 30]);
+  const view = document.querySelector('.view:not([hidden])');
+  await flipAnim(view, out ? 'Security is on the way…' : `Strike ${strike} of 3 · Security has been notified`);
+  dealerSay(pick(ROAST.flip).replace('{n}', strike), 'shock');
+  flipping = false;
+  goofRender();
+}
+function flipAnim(el, sub) {
+  return new Promise(resolve => {
+    const layer = ui.goofFx;
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = innerWidth, H = innerHeight;
+    // Chips and cards everywhere
+    const chipCols = ['#d94141', '#2f6fd6', '#1f9d5a', '#111', '#e9c46a', '#8b3fd1'];
+    for (let i = 0; i < (calm ? 0 : 34); i++) {
+      const p = document.createElement('div');
+      const card = i % 3 === 0;
+      p.className = card ? 'gfx-card' : 'gfx-chip';
+      if (card) p.textContent = pick(['A♠', 'K♥', '7♣', 'Q♦', '2♠', 'J♥']);
+      else p.style.setProperty('--c', pick(chipCols));
+      p.style.left = W / 2 + 'px';
+      p.style.top = H * 0.55 + 'px';
+      layer.appendChild(p);
+      const dx = (Math.random() - 0.5) * W * 1.3, up = H * (0.25 + Math.random() * 0.45), spin = (Math.random() - 0.5) * 1440;
+      p.animate([
+        { transform: 'translate(-50%,-50%) rotate(0deg)' },
+        { transform: `translate(calc(-50% + ${dx * 0.5}px), calc(-50% - ${up}px)) rotate(${spin / 2}deg)`, offset: 0.4 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${H * 0.6}px)) rotate(${spin}deg)` },
+      ], { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.5,1)' }).onfinish = () => p.remove();
+    }
+    if (el && !calm) {
+      el.style.transformOrigin = '50% 90%';
+      el.animate([
+        { transform: 'none' },
+        { transform: 'translateY(-18px) rotate(-4deg)', offset: 0.15 },
+        { transform: `translate(${W * 0.15}px, -${H * 0.5}px) rotate(170deg)`, opacity: 1, offset: 0.6 },
+        { transform: `translate(${W * 0.3}px, -${H * 1.1}px) rotate(250deg)`, opacity: 0 },
+      ], { duration: 950, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' });
+    }
+    document.documentElement.animate([{ transform: 'none' }, { transform: 'translate(-8px,5px)' }, { transform: 'translate(7px,-6px)' }, { transform: 'translate(-5px,-3px)' }, { transform: 'none' }], { duration: 110, iterations: 5 });
+    const big = document.createElement('div');
+    big.className = 'gfx-big';
+    big.innerHTML = '<b>CRASHED OUT</b><span></span>';
+    big.querySelector('span').textContent = sub;
+    layer.appendChild(big);
+    big.animate([{ transform: 'translate(-50%,-50%) scale(.3) rotate(-12deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.12) rotate(3deg)', opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-2deg)', opacity: 1, offset: 0.8 }, { transform: 'translate(-50%,-50%) scale(.9) rotate(-2deg)', opacity: 0 }], { duration: 2000, easing: 'ease-out' }).onfinish = () => big.remove();
+    setTimeout(() => {
+      if (el && !calm) {
+        el.getAnimations().forEach(a => a.cancel());
+        el.animate([{ transform: `translateY(-${H}px) rotate(-8deg)` }, { transform: 'translateY(12px) rotate(1deg)', offset: 0.75 }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' }).onfinish = () => { el.style.transformOrigin = ''; resolve(); };
+      } else resolve();
+    }, 1500);
+  });
+}
+
+/* ---------- Overlays: banned, broke, level up ---------- */
+let goofTick = 0;
+function goofOverlays() {
+  const v = app.view;
+  const inGame = GAME_VIEWS.has(v) && signedIn();
+  const banned = inGame && goofBanned() && !flipping;
+  ui.goofBan.hidden = !banned;
+  if (banned) renderBan();
+  const broke = inGame && !banned && brokeCheck.on;
+  ui.goofBroke.hidden = !broke;
+  if (broke) renderBroke();
+  clearInterval(goofTick);
+  if (banned || broke) goofTick = setInterval(() => { if (!ui.goofBan.hidden) renderBan(); if (!ui.goofBroke.hidden) renderBroke(); if (!goofBanned() && !ui.goofBan.hidden) { goofRender(); } }, 1000);
+  syncLock();
+}
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const GUARD_LINES = ['You. Out. You flipped three tables.', 'Sir. Ma’am. Whatever you are. Out.', 'We have a strict no-flipping policy. You broke it. Three times.', 'I’ve seen you before. Out.'];
+function renderBan() {
+  const g = goof();
+  const left = g.ban - Date.now();
+  if (!ui.goofBan.dataset.line) ui.goofBan.dataset.line = pick(GUARD_LINES);
+  document.getElementById('gb-line').textContent = ui.goofBan.dataset.line;
+  document.getElementById('gb-wait').textContent = `Or wait it out: ${mmss(left)}`;
+  const price = goofSrv.bribe || 250;
+  const b = document.getElementById('gb-bribe');
+  b.textContent = `Bribe the guard · ${moneyFull(price)}`;
+  b.disabled = goofBusy;
+  document.getElementById('gb-bribe-sub').textContent = goofSrv.bribes ? `Price doubles every time. You’ve bribed him ${goofSrv.bribes} time${goofSrv.bribes === 1 ? '' : 's'}.` : 'He looks like he could use a snack.';
+  const m = document.getElementById('gb-stache');
+  m.hidden = !(goofSrv.inv.mustache > 0);
+  m.disabled = goofBusy;
+}
+let goofBusy = false;
+async function goofApi(body) {
+  goofBusy = true;
+  try {
+    const res = await fetch('/api/goof', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await res.json().catch(() => ({}));
+    if (d.wallet) { walletFrom(d.wallet); goofFromWallet(d.wallet); }
+    return d;
+  } catch (e) {
+    return { error: 'offline' };
+  } finally {
+    goofBusy = false;
+  }
+}
+async function bribeGuard() {
+  if (goofBusy) return;
+  buzz(8);
+  const d = await goofApi({ act: 'bribe' });
+  if (d.ok) {
+    const g = goof();
+    g.ban = 0; g.bribes++; rageSet(0);
+    statsSave();
+    delete ui.goofBan.dataset.line;
+    toast(pick(['The guard pockets it. “I didn’t see you.”', '“Pleasure doing business.” He winks. Gross.', 'He counts it twice. You’re in.']));
+    buzz([10, 40, 20]);
+  } else if (d.error === 'broke') toast(`You can’t afford the bribe (${moneyFull(d.price)}). Wait it out.`);
+  else toast('The guard didn’t take it. Try again.');
+  render();
+}
+async function wearStache() {
+  if (goofBusy) return;
+  buzz(8);
+  const d = await goofApi({ act: 'open', item: 'mustache' });
+  if (d.ok) {
+    goof().ban = 0;
+    statsSave();
+    delete ui.goofBan.dataset.line;
+    toast('“Welcome, new stranger I have never seen before.” Flawless disguise.');
+  } else toast('You don’t have a mustache. Tragic.');
+  render();
+}
+// Too broke: under $1 with nothing on the way
+function brokeCheck(fromRound) {
+  const was = brokeCheck.on;
+  brokeCheck.on = !!(wallet.ready && wallet.real < 1 && wallet.held <= 0);
+  if (brokeCheck.on && !was && fromRound && goofShows()) dealerSay(pick(ROAST.broke), 'laugh');
+  if (brokeCheck.on !== was) goofOverlays();
+}
+brokeCheck.on = false;
+function renderBroke() {
+  document.getElementById('gk-amt').textContent = moneyFull(wallet.balance);
+  const today = localDay();
+  const dishes = goofSrv.day === today ? goofSrv.dishes : 0;
+  const coinWait = goofSrv.coinsAt + 5 * 60 * 1000 - Date.now();
+  const barefoot = goofSrv.shoes === today;
+  const bonus = document.getElementById('gk-bonus');
+  bonus.hidden = !bonusReady();
+  const dish = document.getElementById('gk-dishes');
+  dish.disabled = goofBusy || dishes >= 5;
+  dish.querySelector('small').textContent = dishes >= 5 ? 'Your hands are prunes. Back tomorrow.' : `$40 a shift · ${5 - dishes} left today`;
+  const coin = document.getElementById('gk-coins');
+  coin.disabled = goofBusy || coinWait > 0;
+  coin.querySelector('small').textContent = coinWait > 0 ? `Someone else is down there. Try in ${mmss(coinWait)}` : '$1 to $25, maybe. Every 5 minutes.';
+  const shoe = document.getElementById('gk-shoes');
+  shoe.disabled = goofBusy || barefoot;
+  shoe.querySelector('small').textContent = barefoot ? 'Already sold. You’re barefoot until tomorrow.' : '$150 · once a day · you’ll be barefoot';
+}
+async function goofEarn(kind) {
+  if (goofBusy) return;
+  buzz(8);
+  const d = await goofApi({ act: 'earn', kind, day: localDay() });
+  if (d.ok) {
+    const say = { dishes: `Shift done. +${moneyFull(d.pay)}. The chef says you’re “adequate.”`, coins: d.pay >= 20 ? `JACKPOT: ${moneyFull(d.pay)} under the machine. And a gum wrapper.` : `You found ${moneyFull(d.pay)} and a sticky mystery.`, shoes: `Sold your shoes for ${moneyFull(d.pay)}. The floor is sticky.` }[kind];
+    toast(say);
+    buzz([10, 40, 20]);
+  } else if (d.error === 'wait') toast('Someone’s already down there. Try again soon.');
+  else if (d.error === 'tired') toast('Five shifts is the limit. Your hands are prunes.');
+  else if (d.error === 'barefoot') toast('You only had one pair.');
+  else if (d.error === 'not_broke') toast('You have money. Go lose it.');
+  else toast('That didn’t work. Try again.');
+  brokeCheck(false);
+  render();
+}
+// Washing dishes: scrub every plate before the timer runs out
+function dishGame() {
+  if (goofBusy) return;
+  const box = document.getElementById('gk-dish-game');
+  const grid = document.getElementById('gk-plates');
+  const timer = document.getElementById('gk-timer');
+  box.hidden = false;
+  let left = 8, ended = false;
+  const until = Date.now() + 15000;
+  grid.replaceChildren(...Array.from({ length: 8 }, () => {
+    const p = document.createElement('button');
+    p.className = 'plate';
+    p.dataset.dirt = '3';
+    p.setAttribute('aria-label', 'Dirty plate: tap to scrub');
+    p.addEventListener('click', () => {
+      if (ended) return;
+      const n = Number(p.dataset.dirt) - 1;
+      p.dataset.dirt = String(Math.max(0, n));
+      buzz(4);
+      if (n === 0) { p.classList.add('clean'); p.disabled = true; p.setAttribute('aria-label', 'Clean plate'); if (--left === 0) finish(true); }
+    });
+    return p;
+  }));
+  const t = setInterval(() => { const ms = until - Date.now(); timer.textContent = mmss(ms); if (ms <= 0) finish(false); }, 200);
+  function finish(ok) {
+    if (ended) return;
+    ended = true;
+    clearInterval(t);
+    setTimeout(() => {
+      box.hidden = true;
+      if (ok) goofEarn('dishes');
+      else { toast('Too slow. The chef threw a spoon at you. Unpaid.'); buzz(20); }
+    }, ok ? 300 : 0);
+  }
+}
+function levelUp(L) {
+  document.getElementById('gl-n').textContent = `Level ${L.n}`;
+  document.getElementById('gl-title').textContent = L.title;
+  document.getElementById('gl-roast').textContent = `“${L.roast}”`;
+  ui.goofLvl.hidden = false;
+  buzz([15, 50, 25]);
+  syncLock();
+}
+
+/* ---------- The bar ---------- */
+function renderBar() {
+  const g = goof();
+  const d = g.drink && BAR_ITEMS[g.drink.id];
+  const hand = document.getElementById('bar-hand');
+  const bits = [];
+  bits.push(d ? `<b>${d.em} ${esc(d.name)}</b> · ${g.drink.sips} sip${g.drink.sips === 1 ? '' : 's'} left` : '<b>No drink equipped</b>');
+  if (g.cig > 0) bits.push(`🍬 Candy cigarettes · ${g.cig} left`);
+  if (g.foot) bits.push('🐾 Carrying a rabbit’s foot (useless)');
+  hand.innerHTML = bits.map(b => `<div>${b}</div>`).join('');
+  document.getElementById('bar-say').textContent = pick(['What’ll it be? Don’t answer that. Everything’s bad.', 'We’ve got a special on Battery Acid. It’s always on special.', 'No refunds. No questions. No health inspector.', 'You look like you need a Liquid Regret.', 'The pond water is “fresh.” Don’t ask from where.']);
+  const list = document.getElementById('bar-menu');
+  list.replaceChildren(...BAR_ORDER.map(id => {
+    const it = BAR_ITEMS[id];
+    const own = goofSrv.inv[id] || 0;
+    const row = document.createElement('div');
+    row.className = 'bar-item';
+    row.innerHTML = `<div class="bi-em" aria-hidden="true">${it.em}</div><div class="bi-body"><b></b><p></p><span class="bi-meta"></span></div><div class="bi-btns"></div>`;
+    row.querySelector('b').textContent = it.name;
+    row.querySelector('p').textContent = it.blurb;
+    row.querySelector('.bi-meta').textContent = [it.kind === 'drink' ? `${it.sips} sip${it.sips === 1 ? '' : 's'}` : it.kind === 'cig' ? `${it.puffs} puffs` : '', own ? `You have ${own}` : ''].filter(Boolean).join(' · ');
+    const btns = row.querySelector('.bi-btns');
+    const buy = document.createElement('button');
+    buy.className = 'btn small primary';
+    buy.textContent = moneyFull(it.price);
+    buy.setAttribute('aria-label', `Buy ${it.name} for ${moneyFull(it.price)}`);
+    buy.disabled = goofBusy || !wallet.ready || wallet.balance < it.price;
+    buy.addEventListener('click', () => barBuy(id));
+    btns.appendChild(buy);
+    if (own && it.kind !== 'mustache') {
+      const use = document.createElement('button');
+      use.className = 'btn small';
+      use.textContent = it.kind === 'drink' ? 'Drink' : it.kind === 'cig' ? 'Open' : g.foot ? 'Carrying' : 'Carry';
+      use.disabled = goofBusy || (it.kind === 'foot' && g.foot);
+      use.addEventListener('click', () => barUse(id));
+      btns.appendChild(use);
+    }
+    return row;
+  }));
+}
+async function barBuy(id) {
+  if (goofBusy) return;
+  buzz(6);
+  const d = await goofApi({ act: 'buy', item: id });
+  if (d.ok) toast(`${BAR_ITEMS[id].em} ${BAR_ITEMS[id].name}: on your tab. (Your tab is your wallet.)`);
+  else if (d.error === 'broke') toast('You can’t afford that. Impressive, honestly.');
+  else toast('The bartender ignored you. Try again.');
+  render();
+}
+async function barUse(id) {
+  if (goofBusy) return;
+  const it = BAR_ITEMS[id], g = goof();
+  buzz(6);
+  const d = await goofApi({ act: 'open', item: id });
+  if (!d.ok) { toast('You don’t have one of those.'); render(); return; }
+  if (it.kind === 'drink') { g.drink = { id, sips: it.sips }; toast(`${it.em} ${it.name} in hand. Tap the cup during a game to sip.`); }
+  else if (it.kind === 'cig') { g.cig += it.puffs; toast('Candy cigarettes out. Tap one during a game. Look cool.'); }
+  else if (it.kind === 'foot') { g.foot = true; toast('Rabbit’s foot in your pocket. Still does nothing.'); }
+  statsSave();
+  render();
+}
+
+/* ---------- Profile and Stats: your level, and the emotional damage report ---------- */
+function renderGoofCards() {
+  const g = goof(), L = goofLevel(g.xp);
+  const lv = document.getElementById('pf-level');
+  if (lv) {
+    lv.querySelector('.lv-n').textContent = `Level ${L.n}`;
+    lv.querySelector('.lv-title').textContent = L.title;
+    lv.querySelector('.lv-roast').textContent = `“${L.roast}”`;
+    lv.querySelector('.lv-fill').style.width = Math.min(100, ((g.xp - L.from) / (L.to - L.from)) * 100) + '%';
+    lv.querySelector('.lv-xp').textContent = `${num(g.xp - L.from)} / ${num(L.to - L.from)} XP to level ${L.n + 1}`;
+  }
+  const rep = document.getElementById('st-rage');
+  if (rep) {
+    document.getElementById('rg-flips').textContent = num(g.flips);
+    document.getElementById('rg-bans').textContent = num(g.bans);
+    document.getElementById('rg-sips').textContent = num(g.sips);
+    document.getElementById('rg-now').textContent = `${rageFace(rageNow())} ${rageNow()}%`;
+    rageChart(document.getElementById('rg-chart'), g.log);
+  }
+}
+const num = n => Number(n || 0).toLocaleString('en-US');
+/* Rage over your last rounds: one line, 0 to 100, a ✕ where you flipped a table. Tap or hover
+   a point to read it. */
+function rageChart(box, log) {
+  const pts = log.slice(-60);
+  if (pts.length < 2) { box.innerHTML = '<p class="fine rg-empty">Play a few rounds. Your feelings will be graphed here.</p>'; return; }
+  const W = 320, H = 150, L = 30, R = 10, T = 12, B = 22;
+  const x = i => L + (i / (pts.length - 1)) * (W - L - R);
+  const y = v => T + (1 - v / 100) * (H - T - B);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  const grid = [0, 50, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="rg-grid"/><text x="${L - 6}" y="${y(v) + 4}" class="rg-ax" text-anchor="end">${v}</text>`).join('');
+  const flips = pts.map((p, i) => p[2] ? `<g class="rg-flip" transform="translate(${x(i).toFixed(1)},${y(100).toFixed(1)})"><circle r="7" class="rg-ring"/><path d="M-4,-4L4,4M4,-4L-4,4"/></g>` : '').join('');
+  const span = pts[pts.length - 1][0] - pts[0][0];
+  const ago = span > 3600000 ? `${Math.round(span / 3600000)}h ago` : `${Math.max(1, Math.round(span / 60000))}m ago`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your rage over your last ${pts.length} changes, from 0 to 100. You flipped ${pts.filter(p => p[2]).length} tables."><g>${grid}</g><path d="${line}" class="rg-line"/>${flips}<line class="rg-cross" y1="${T}" y2="${H - B}" hidden/><circle class="rg-dot" r="5" hidden/><text x="${L}" y="${H - 6}" class="rg-ax">${ago}</text><text x="${W - R}" y="${H - 6}" class="rg-ax" text-anchor="end">now</text></svg><div class="rg-tip" hidden></div>`;
+  const svg = box.querySelector('svg'), tip = box.querySelector('.rg-tip'), cross = box.querySelector('.rg-cross'), dot = box.querySelector('.rg-dot');
+  const show = e => {
+    const r = svg.getBoundingClientRect();
+    const sx = ((e.clientX - r.left) / r.width) * W;
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((sx - L) / (W - L - R)) * (pts.length - 1))));
+    const p = pts[i];
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.hidden = false;
+    dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(p[1])); dot.hidden = false;
+    tip.hidden = false;
+    tip.textContent = `${rageFace(p[1])} ${p[1]}% · ${new Date(p[0]).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}${p[2] ? ' · flipped a table' : ''}`;
+    tip.style.left = Math.max(0, Math.min(r.width - 150, (x(i) / W) * r.width - 75)) + 'px';
+  };
+  svg.addEventListener('pointermove', show);
+  svg.addEventListener('pointerdown', show);
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; cross.hidden = true; dot.hidden = true; });
+}
+
 function render() {
   const v = app.view;
   if (app.lastView !== v) { if (app.lastView) gameLeft(app.lastView); app.lastView = v; }
   ui.home.hidden = v !== 'home';
+  ui.barView.hidden = v !== 'bar';
   ui.settingsView.hidden = v !== 'settings';
   ui.titleView.hidden = v !== 'title';
   ui.accountView.hidden = v !== 'account';
@@ -7445,6 +8263,10 @@ function render() {
   ui.barTitle.hidden = v !== 'table' || !!seat;
   document.documentElement.classList.toggle('fl-seat', !!seat);
   if (v === 'floor') renderFloorHud(); else flPopClose();
+  brokeCheck(false);
+  goofRender();
+  if (v === 'bar') renderBar();
+  if (v === 'profile' || v === 'stats') renderGoofCards();
   if (tour.on && (v !== 'floor' || fl.lobby)) { tour.on = false; document.getElementById('tour').hidden = true; }   // the floor's tour, left unfinished: it shows again next time
   ui.homeBtn.hidden = v === 'floor';   // the floor is home: the HUD's 2D button leads out
   ui.tableTools.hidden = v !== 'table';
@@ -7612,7 +8434,8 @@ function resetStats() {
   clearTimeout(resetArmed);
   resetArmed = 0;
   const seen = stats.seen;   // keep these so a finished round on screen isn't counted again
-  Object.assign(stats, freshStats(), { seen });
+  const goofKept = stats.goof;   // levels, strikes and bans aren't stats: resetting doesn't get you back in
+  Object.assign(stats, freshStats(), { seen, goof: goofKept });
   statsSave();
   ui.stReset.textContent = 'Reset stats';
   ui.stReset.classList.remove('armed');
@@ -8105,6 +8928,20 @@ ui.pfVol.addEventListener('input', () => volumeSet(ui.pfVol.value / 100));
 ui.acPass.addEventListener('submit', changePassword);
 ui.flGo.addEventListener('click', () => flPopOpen('go'));
 ui.ttPlay.addEventListener('click', titlePlay);
+ui.gdRage.addEventListener('click', goofFlip);
+ui.gdSip.addEventListener('click', goofSip);
+ui.gdCig.addEventListener('click', goofPuff);
+document.getElementById('gb-bribe').addEventListener('click', bribeGuard);
+document.getElementById('gb-stache').addEventListener('click', wearStache);
+document.getElementById('gb-leave').addEventListener('click', () => { buzz(4); go('home'); });
+document.getElementById('gk-leave').addEventListener('click', () => { buzz(4); go('home'); });
+document.getElementById('gk-bonus').addEventListener('click', () => claimDaily('popup'));
+document.getElementById('gk-dishes').addEventListener('click', dishGame);
+document.getElementById('gk-coins').addEventListener('click', () => goofEarn('coins'));
+document.getElementById('gk-shoes').addEventListener('click', () => goofEarn('shoes'));
+document.getElementById('gl-ok').addEventListener('click', () => { ui.goofLvl.hidden = true; syncLock(); });
+document.getElementById('bar-tile').addEventListener('click', () => { buzz(5); go('bar'); });
+setInterval(() => { if (!ui.goofRow.hidden) goofRender(); }, 30000);   // rage cools off as you sit there
 ui.flSheetClose.addEventListener('click', flPopClose);
 ui.flSheet.addEventListener('click', e => { if (e.target === ui.flSheet) flPopClose(); });
 ui.tabs.forEach(t => t.addEventListener('click', () => { buzz(4); go(t.dataset.tab === 'casino' ? 'home' : t.dataset.tab); window.scrollTo(0, 0); }));   // 3D Floor goes back to the floor

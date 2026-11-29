@@ -15,6 +15,7 @@
 //   /api/account/delete  delete your account, wallet and save (POST, confirm: 'DELETE')
 //   /api/ads     rewarded ads (src/ads.js): GET the provider and limits, POST /offer and
 //                /claim to pay back a loss after an ad. Off until ADS_PROVIDER is set.
+//   /api/goof    the bar, bribing security, and money when you're broke (src/goof.js)
 //   /api/feed    recent big wins across everyone, for the home screen's ticker
 //   /api/rooms   multiplayer blackjack: POST creates a room, /api/rooms/{code} says
 //                whether it exists, /api/rooms/{code}/ws connects to it. Each room
@@ -29,6 +30,7 @@ import { loadWallet, withWallet, leaderboard, recentWins, rollWeek, DAILY_BONUS 
 import { note } from './play.js';
 import { adsConfig, adOffer, adClaim, undosLeft } from './ads.js';
 import { isAdmin, adminStats } from './admin.js';
+import { goofAct, goofView, GoofError } from './goof.js';
 
 export { TableRoom };
 
@@ -52,6 +54,7 @@ export default {
       if (url.pathname === '/api/leaderboard') return await boardRoute(request, env, url);
       if (url.pathname === '/api/ads' || url.pathname.startsWith('/api/ads/')) return await adsRoute(request, env, url);
       if (url.pathname === '/api/feed') return await feedRoute(request, env, url);
+      if (url.pathname === '/api/goof') return await goofRoute(request, env, url);
       if (url.pathname === '/api/admin') return await adminRoute(request, env, url);
       if (url.pathname === '/api/rooms') return await createRoom(request, env, url);
       const room = url.pathname.match(/^\/api\/rooms\/([a-z0-9]{4,12})(\/ws)?$/);
@@ -307,7 +310,27 @@ const gameCtx = now => ({
   rand: () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296,
   seed: () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join(''),
 });
-const walletView = w => ({ balance: w.balance, log: w.log, daily: w.dailyDay, weekNet: w.weekNet, rounds: roundsView(w, Date.now()) });
+const walletView = w => ({ balance: w.balance, log: w.log, daily: w.dailyDay, weekNet: w.weekNet, rounds: roundsView(w, Date.now()), goof: goofView(w) });
+
+async function goofRoute(request, env, url) {
+  if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+  if (!sameOrigin(request, url)) return json({ error: 'bad_origin' }, 403);
+  const user = await currentUser(request, env, url);
+  if (!user) return json({ error: 'signed_out' }, 401);
+  const text = await request.text();
+  if (text.length > 1024) return json({ error: 'too_large' }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch (e) { return json({ error: 'bad_json' }, 400); }
+  const sql = neon(env.DATABASE_URL);
+  try {
+    const { w, result } = await withWallet(sql, user.id, displayName(user), (w, now) => goofAct(w, body, now, randInt));
+    return json({ ok: true, ...result, wallet: walletView(w) });
+  } catch (err) {
+    if (!(err instanceof GoofError)) throw err;
+    const w = await loadWallet(sql, user.id, displayName(user));
+    return json({ error: err.code, ...err.extra, wallet: walletView(w) }, 409);
+  }
+}
 
 async function walletRoute(request, env, url) {
   if (request.method !== 'GET') return json({ error: 'method_not_allowed' }, 405);
