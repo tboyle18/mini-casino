@@ -55,6 +55,9 @@ const CSS = `
 export async function mount({ stage, controls, info, casino }) {
   await fontReady();
   const calm = reducedMotion();
+  // The lobby: one station, shown in 3D before you play it. No walking the floor; Back goes
+  // to the casino's catalog and Play sits you down.
+  const lobby = !!casino.lobby;
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
@@ -1761,6 +1764,7 @@ export async function mount({ stage, controls, info, casino }) {
     map.appendChild(d);
     return d;
   });
+  if (lobby) map.style.display = 'none';
   stage.appendChild(map);
 
   // ---- Moving along the floor ----
@@ -1772,7 +1776,7 @@ export async function mount({ stage, controls, info, casino }) {
     const st = STATIONS[k];
     prevBtn.disabled = k === 0;
     nextBtn.disabled = k === LAST;
-    sitBtn.textContent = locked() ? 'Sign in to play' : st.id === 'cashier' ? (bonusCoin && bonusCoin.visible ? 'Collect $1,000' : 'Open') : 'Play';
+    sitBtn.textContent = locked() ? 'Sign in to play' : st.id === 'cashier' ? (bonusCoin && bonusCoin.visible ? 'Collect $1,000' : 'Open') : lobby ? `Play ${st.name}` : 'Play';
     sitBtn.setAttribute('aria-label', locked() ? 'Sign in to play' : st.id === 'cashier' ? sitBtn.textContent + ' at the cashier' : `Play ${st.name}`);
     dots.forEach((d, i) => { d.classList.toggle('on', i === k); d.setAttribute('aria-current', i === k ? 'true' : 'false'); });
   }
@@ -1882,7 +1886,7 @@ export async function mount({ stage, controls, info, casino }) {
     try { canvasEl.setPointerCapture(e.pointerId); } catch (err) { /* released */ }
   }
   function onMove(e) {
-    if (!drag.on || e.pointerId !== drag.id) return;
+    if (!drag.on || e.pointerId !== drag.id || lobby) return;
     if (!drag.moved) {
       if (Math.abs(e.clientX - drag.x) < 7) return;
       drag.moved = true;
@@ -1926,11 +1930,11 @@ export async function mount({ stage, controls, info, casino }) {
     if (!o) return;
     const k = o.userData.k;
     if (k === Math.round(cam.s) && Math.abs(cam.s - k) < 0.15) sit();
-    else { buzz(5); go(k); }
+    else if (!lobby) { buzz(5); go(k); }
   }
   let wheelTimer = 0;
   function onWheel(e) {
-    if (busy) return;
+    if (busy || lobby) return;
     e.preventDefault();
     snap = null;
     if (glide) { glide.kill(); glide = null; }
@@ -1942,6 +1946,13 @@ export async function mount({ stage, controls, info, casino }) {
   }
   function onKey(e) {
     if (busy) return;
+    if (lobby) {
+      if (e.key === 'Escape' && casino.back) casino.back();
+      else if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) sit();
+      else return;
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'ArrowLeft') go(Math.round(cam.s) - 1);
     else if (e.key === 'ArrowRight') go(Math.round(cam.s) + 1);
     else if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) sit();
@@ -1969,7 +1980,13 @@ export async function mount({ stage, controls, info, casino }) {
   nextBtn.setAttribute('aria-label', 'Next station');
   prevBtn.style.flex = nextBtn.style.flex = '0 0 auto';
   controls.textContent = '';
-  controls.append(prevBtn, sitBtn, nextBtn);
+  if (lobby) {
+    const backBtn = button('', () => { if (!busy && casino.back) { buzz(5); casino.back(); } }, 'fl-arrow fl-back');
+    backBtn.innerHTML = chevron('M15 5l-7 7 7 7');
+    backBtn.setAttribute('aria-label', 'Back to all games');
+    backBtn.style.flex = '0 0 auto';
+    controls.append(backBtn, sitBtn);
+  } else controls.append(prevBtn, sitBtn, nextBtn);
 
   // ---- Loop ----
   const governor = frameGovernor(renderer, scene);
