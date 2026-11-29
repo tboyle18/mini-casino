@@ -30,15 +30,19 @@ function chunk(type, data) {
   crc.writeUInt32BE(crc32(body));
   return Buffer.concat([len, body, crc]);
 }
-function encodePNG(size, rgba) {
-  const stride = size * 4;
+// rgb: drop the alpha channel (the App Store icon must have none)
+function encodePNG(size, rgba, rgb = false) {
+  const bpp = rgb ? 3 : 4, stride = size * bpp;
   const raw = Buffer.alloc((stride + 1) * size);
-  for (let y = 0; y < size; y++) rgba.copy(raw, y * (stride + 1) + 1, y * stride, (y + 1) * stride);
+  for (let y = 0; y < size; y++) {
+    if (!rgb) { rgba.copy(raw, y * (stride + 1) + 1, y * size * 4, (y + 1) * size * 4); continue; }
+    for (let x = 0; x < size; x++) for (let c = 0; c < 3; c++) raw[y * (stride + 1) + 1 + x * 3 + c] = rgba[(y * size + x) * 4 + c];
+  }
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(size, 0);
   ihdr.writeUInt32BE(size, 4);
   ihdr[8] = 8;   // bit depth
-  ihdr[9] = 6;   // RGBA
+  ihdr[9] = rgb ? 2 : 6;   // RGB or RGBA
   return Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk('IHDR', ihdr),
@@ -68,7 +72,7 @@ function inSpade(u, v) {
   return false;
 }
 
-function drawIcon(size, { spade, ring, ringWidth }) {
+function drawIcon(size, { spade, ring, ringWidth, rgb = false }) {
   const px = Buffer.alloc(size * size * 4);
   const k = (spade * size) / 2.75;                 // spade units → pixels
   const cx = size / 2;
@@ -104,7 +108,31 @@ function drawIcon(size, { spade, ring, ringWidth }) {
       px[i + 3] = 255;
     }
   }
-  return encodePNG(size, px);
+  return encodePNG(size, px, rgb);
+}
+
+// The iPhone app's launch screen: the gold spade, small, on the floor's night colour
+function drawSplash(size) {
+  const px = Buffer.alloc(size * size * 4);
+  const bg = hex('#07040c');
+  const k = (0.13 * size) / 2.75;
+  const cx = size / 2, cy = size / 2 - 0.375 * k;
+  const x0 = Math.floor(cx - 1.2 * k), x1 = Math.ceil(cx + 1.2 * k), y0 = Math.floor(cy - 1.05 * k), y1 = Math.ceil(cy + 1.8 * k);
+  const S = 4;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      let color = bg;
+      if (x >= x0 && x <= x1 && y >= y0 && y <= y1) {
+        let cov = 0;
+        for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) if (inSpade((x + (sx + 0.5) / S - cx) / k, (y + (sy + 0.5) / S - cy) / k)) cov++;
+        cov /= S * S;
+        if (cov) { const t = Math.min(1, Math.max(0, (y - (cy - k)) / (2.75 * k))); color = mix(bg, mix(GOLD_HI, GOLD_LO, t), cov); }
+      }
+      const i = (y * size + x) * 4;
+      px[i] = Math.round(color[0]); px[i + 1] = Math.round(color[1]); px[i + 2] = Math.round(color[2]); px[i + 3] = 255;
+    }
+  }
+  return encodePNG(size, px, true);
 }
 
 const STANDARD = { spade: 0.56, ring: 0.43, ringWidth: 0.026 };
@@ -123,3 +151,11 @@ for (const [name, size, opts] of files) {
   await writeFile(join(outDir, name), drawIcon(size, opts));
   console.log(`wrote public/icons/${name}`);
 }
+
+// The iPhone app (ios/, made by Capacitor): its App Store icon and launch screen
+const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'ios', 'App', 'App', 'Assets.xcassets');
+await writeFile(join(assets, 'AppIcon.appiconset', 'AppIcon-512@2x.png'), drawIcon(1024, { ...STANDARD, rgb: true }));
+console.log('wrote the iOS app icon (1024, no alpha)');
+const splash = drawSplash(2732);
+for (const f of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) await writeFile(join(assets, 'Splash.imageset', f), splash);
+console.log('wrote the iOS launch screen');

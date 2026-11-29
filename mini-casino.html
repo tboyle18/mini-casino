@@ -679,9 +679,9 @@
   }
   .marquee::after { background-position: 7px 7px; }
   .mq-title { display: flex; flex-direction: column; align-items: center; line-height: .9; }
-  .mq-mini { font: 800 13px/1 var(--font-display); letter-spacing: .55em; margin-right: -.55em; text-transform: uppercase; color: #ff9fd6; text-shadow: 0 0 8px rgba(255, 80, 170, .9); }
+  .mq-mini { margin-top: 7px; font: 800 13px/1 var(--font-display); letter-spacing: .55em; margin-right: -.55em; text-transform: uppercase; color: #ff9fd6; text-shadow: 0 0 8px rgba(255, 80, 170, .9); }
   .mq-casino {
-    margin-top: 5px; font: 800 clamp(34px, 11vw, 46px)/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
+    font: 800 clamp(34px, 11vw, 46px)/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
     background: linear-gradient(180deg, #fff6d6 0%, #ffd76a 45%, #e0a22e 55%, #fff0b8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 0 10px rgba(255, 200, 80, .6)) drop-shadow(0 2px 0 rgba(120, 60, 0, .9));
   }
@@ -1718,9 +1718,9 @@
   <!-- ================= Casino (home tab) ================= -->
   <section class="view home" id="home" hidden>
     <div class="tab-head">
-      <div class="marquee" role="img" aria-label="Mini Casino">
+      <div class="marquee" role="img" aria-label="Casino Simulator">
         <span class="mq-star" aria-hidden="true">★</span>
-        <span class="mq-title"><span class="mq-mini">Mini</span><span class="mq-casino">Casino</span></span>
+        <span class="mq-title"><span class="mq-casino">Casino</span><span class="mq-mini">Simulator</span></span>
         <span class="mq-star" aria-hidden="true">★</span>
       </div>
     </div>
@@ -1779,7 +1779,7 @@
       <span id="fl-info"></span>
     </div></div>
     <div class="fl-welcome" id="fl-welcome" hidden>
-      <p><b>Welcome to Mini Casino.</b> Pull up a seat with $1,000 in play money.</p>
+      <p><b>Welcome to Casino Simulator.</b> Pull up a seat with $1,000 in play money.</p>
       <div class="fl-welcome-btns">
         <button class="fw-guest" id="fl-guest">Play as a guest</button>
         <button class="fw-in" id="fl-signin">Sign in</button>
@@ -1847,7 +1847,7 @@
         <span class="sl-go" aria-hidden="true">›</span>
       </button>
     </div>
-    <div class="home-foot">Mini Casino · play money only · 18+ · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+    <div class="home-foot">Casino Simulator · play money only · 18+ · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
   </section>
 
   <!-- ================= Settings ================= -->
@@ -2908,14 +2908,14 @@
 <div class="overlay top age-gate" id="age-gate" hidden>
   <div class="auth-card age-card" role="dialog" aria-modal="true" aria-labelledby="age-title">
     <div class="age-em" aria-hidden="true">🎰</div>
-    <h2 id="age-title">Welcome to Mini Casino</h2>
+    <h2 id="age-title">Welcome to Casino Simulator</h2>
     <p>A free casino game played with <b>play money only</b>. You can’t bet, win or cash out real money, and there’s nothing to buy.</p>
-    <p class="fine">Mini Casino is for adults. By continuing you confirm you’re <b>18 or older</b> and agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>.</p>
+    <p class="fine">Casino Simulator is for adults. By continuing you confirm you’re <b>18 or older</b> and agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>.</p>
     <div class="age-btns" id="age-btns">
       <button class="btn primary" id="age-yes">I’m 18 or older</button>
       <button class="btn" id="age-no">I’m under 18</button>
     </div>
-    <p class="age-sorry" id="age-sorry" hidden>Sorry, Mini Casino is only for adults. Come back when you’re 18.</p>
+    <p class="age-sorry" id="age-sorry" hidden>Sorry, Casino Simulator is only for adults. Come back when you’re 18.</p>
   </div>
 </div>
 
@@ -3184,10 +3184,19 @@ function toast(text) {
   toastTimer = setTimeout(() => { ui.toast.hidden = true; }, 2200);
 }
 /* A tap of haptic feedback where the phone supports it (Android). iPhones ignore it. */
+// In the iPhone app (Capacitor), the Taptic Engine stands in for navigator.vibrate
+const nativeHaptics = () => { try { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Haptics || null; } catch (e) { return null; } };
 function buzz(pattern) {
   if (app.vibe === false) return;
+  const h = nativeHaptics();
+  if (h) {
+    const ms = Array.isArray(pattern) ? 20 : pattern || 8;
+    h.impact({ style: ms >= 14 ? 'HEAVY' : ms >= 9 ? 'MEDIUM' : 'LIGHT' }).catch(() => {});
+    return;
+  }
   try { if (navigator.vibrate) navigator.vibrate(pattern || 8); } catch (e) { /* not allowed in this frame */ }
 }
+window.mcBuzz = buzz;   // the 3D games (lab/shared.js) buzz through here too
 function syncLock() {
   const open = !ui.auth.hidden || !ui.chipsPanel.hidden || !ui.invitePanel.hidden || !ui.rStage.hidden || !ui.flSheet.hidden;
   document.body.classList.toggle('locked', open);
@@ -6444,10 +6453,10 @@ async function lbLoad(force, board = lb.board) {
 // Share a link to the casino (the phone's share sheet, or copy it)
 async function inviteFriends() {
   const url = location.origin + '/';
-  const text = 'Come play at Mini Casino with me. Play money, a free $1,000 every day, and a weekly leaderboard.';
+  const text = 'Come play at Casino Simulator with me. Play money, a free $1,000 every day, and a weekly leaderboard.';
   buzz(6);
   if (navigator.share) {
-    try { await navigator.share({ title: 'Mini Casino', text, url }); return; }
+    try { await navigator.share({ title: 'Casino Simulator', text, url }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Invite link copied. Paste it to your friends.'); }
@@ -6880,7 +6889,7 @@ function renderProfile() {
 /* ================= Settings ================= */
 // Vibration: phones that can't buzz (iPhones, and the installed app) get it greyed out
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
-const canVibrate = () => typeof navigator.vibrate === 'function' && !standalone();
+const canVibrate = () => !!nativeHaptics() || (typeof navigator.vibrate === 'function' && !standalone());
 // Sound volume, 0 to 1, for every game that makes sound (lab/fx.js reads the same key)
 const VOL_KEY = 'mini-casino.volume';
 function volumeGet() {

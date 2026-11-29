@@ -36,14 +36,14 @@ const head = [
   '<meta name="description" content="Blackjack, roulette, slots and more in a 3D casino you can walk around. Free, play money only, 18+.">',
   // Link previews (iMessage, WhatsApp, Discord, X, Facebook)
   '<meta property="og:type" content="website">',
-  '<meta property="og:site_name" content="Mini Casino">',
-  '<meta property="og:title" content="Mini Casino">',
+  '<meta property="og:site_name" content="Casino Simulator">',
+  '<meta property="og:title" content="Casino Simulator">',
   '<meta property="og:description" content="Blackjack, roulette, slots and more in a 3D casino you can walk around. Free, play money only, 18+.">',
   '<meta property="og:url" content="https://mini-casino.boyletb8.workers.dev/">',
   '<meta property="og:image" content="https://mini-casino.boyletb8.workers.dev/og-image.png">',
   '<meta property="og:image:width" content="1200">',
   '<meta property="og:image:height" content="630">',
-  '<meta property="og:image:alt" content="Mini Casino: a gold spade on green felt">',
+  '<meta property="og:image:alt" content="Casino Simulator: a gold spade on green felt">',
   '<meta name="twitter:card" content="summary_large_image">',
   '<meta name="theme-color" content="#063a24">',
   // AdSense: proves this site is ours. The ad script itself only loads when someone taps to watch an ad.
@@ -55,8 +55,8 @@ const head = [
   '<meta name="mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
-  '<meta name="apple-mobile-web-app-title" content="Mini Casino">',
-  '<title>Mini Casino</title>',
+  '<meta name="apple-mobile-web-app-title" content="Casino Sim">',
+  '<title>Casino Simulator</title>',
   '<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>',
   // No safe-area padding here: the page's own app bar and controls make room for the
   // notch and home bar. Padding the whole page as well pushes the controls off screen.

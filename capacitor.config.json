@@ -1,0 +1,28 @@
+{
+  "appId": "com.tboyle18.casinosimulator",
+  "appName": "Casino Simulator",
+  "webDir": "native/www",
+  "server": {
+    "url": "https://mini-casino.boyletb8.workers.dev",
+    "errorPath": "offline.html"
+  },
+  "backgroundColor": "#07040c",
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": true,
+    "scrollEnabled": false,
+    "backgroundColor": "#07040c"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#07040c",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    }
+  }
+}

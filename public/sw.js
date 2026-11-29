@@ -1,4 +1,4 @@
-// Mini Casino service worker. The build replaces __BUILD_VERSION__ with a hash of
+// Casino Simulator service worker. The build replaces __BUILD_VERSION__ with a hash of
 // the site's files, so every deploy installs a fresh cache and drops the old one.
 const VERSION = '__BUILD_VERSION__';
 const CACHE = `mini-casino-${VERSION}`;

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0907">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<title>Admin · Mini Casino</title>
+<title>Admin · Casino Simulator</title>
 <style>
   @font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
   :root {
@@ -125,7 +125,7 @@ function message(title, text, link) {
 async function load() {
   try {
     const res = await fetch('/api/admin', { credentials: 'same-origin', cache: 'no-store' });
-    if (res.status === 401) return message('Sign in first', 'Sign in to Mini Casino with your admin account, then come back to this page.', true);
+    if (res.status === 401) return message('Sign in first', 'Sign in to Casino Simulator with your admin account, then come back to this page.', true);
     if (res.status === 403) return message('Admins only', 'This account doesn’t have access to the admin page.', true);
     if (!res.ok) return message('Couldn’t load', 'The server had a problem. Try again in a moment.');
     render(await res.json());

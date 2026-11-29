@@ -1,5 +1,5 @@
 // The title screen: a long shot of the casino at night, out in the desert. A parking lot with a
-// few cars, a tall roadside sign, MINI CASINO in neon over the front doors, and a Play button
+// few cars, a tall roadside sign, CASINO SIMULATOR in neon over the front doors, and a Play button
 // (the page's) in the middle. play() swings the doors open and glides the camera in through
 // them, then resolves so the page can open the floor.
 //
@@ -19,9 +19,11 @@ function neonText(lines, { w = 1024, h = 256, color = PINK } = {}) {
   const [c, g] = canvas(w, h);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  for (const { text, size, y, col = color, track = 0 } of lines) {
+  for (let { text, size, y, col = color, track = 0 } of lines) {
     g.font = `800 ${size}px ${FONT}`;
     if ('letterSpacing' in g) g.letterSpacing = `${track}px`;
+    const fit = (w * 0.9) / Math.max(1, g.measureText(text).width);   // too wide for the sign: shrink it to fit
+    if (fit < 1) { size = Math.floor(size * fit); track *= fit; g.font = `800 ${size}px ${FONT}`; if ('letterSpacing' in g) g.letterSpacing = `${track}px`; }
     g.lineJoin = 'round';
     g.shadowColor = col;
     for (const [blur, width, alpha] of [[size * 0.45, size * 0.1, 0.55], [size * 0.18, size * 0.07, 0.9]]) {
@@ -39,7 +41,7 @@ function neonText(lines, { w = 1024, h = 256, color = PINK } = {}) {
   return c;
 }
 
-// The roadside sign's face: a dark panel ringed with bulbs, MINI in pink over CASINO in gold
+// The roadside sign's face: a dark panel ringed with bulbs, CASINO in gold over SIMULATOR in pink
 function pylonFace() {
   const W = 1024, H = 640;
   const [c, g] = canvas(W, H);
@@ -59,8 +61,8 @@ function pylonFace() {
   for (let y = 62; y <= H - 62; y += 44) { bulb(18, y); bulb(W - 18, y); }
   g.shadowBlur = 0;
   const glow = neonText([
-    { text: 'MINI', size: 130, y: 190, col: PINK, track: 18 },
-    { text: 'CASINO', size: 200, y: 370, col: GOLD, track: 6 },
+    { text: 'CASINO', size: 190, y: 220, col: GOLD, track: 6 },
+    { text: 'SIMULATOR', size: 112, y: 390, col: PINK, track: 10 },
     { text: 'OPEN ALL NIGHT', size: 56, y: 520, col: CYAN, track: 10 },
   ], { w: W, h: H });
   g.drawImage(glow, 0, 0);
@@ -375,8 +377,8 @@ export async function mount({ stage }) {
   };
   potPalm(-2.75, 0.75, 0.3);
   potPalm(1.95, 0.75, 1.4);
-  // MINI CASINO in neon on the tower, over the canopy
-  const signTex = T(neonText([{ text: 'MINI CASINO', size: 132, y: 128, col: PINK, track: 6 }]));
+  // CASINO SIMULATOR in neon on the tower, over the canopy
+  const signTex = T(neonText([{ text: 'CASINO SIMULATOR', size: 132, y: 128, col: PINK, track: 6 }]));
   const facade = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 1.85), new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false, depthWrite: false }));
   facade.position.set(-0.4, 5.3, 0.24);
   scene.add(facade);

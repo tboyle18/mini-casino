@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Mini Casino",
-  "short_name": "Mini Casino",
-  "description": "A play-money casino: blackjack, roulette, and a bank that hands out as much money as you want.",
+  "name": "Casino Simulator",
+  "short_name": "Casino Sim",
+  "description": "Blackjack, roulette, slots and more in a 3D casino you can walk around. Free, play money only, 18+.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

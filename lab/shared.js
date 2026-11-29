@@ -11,6 +11,7 @@ export function button(label, onClick, cls = '') {
 }
 
 export function buzz(pattern = 8) {
+  if (window.mcBuzz) { window.mcBuzz(pattern); return; }   // the casino page's buzz: native haptics in the app, and the Vibration setting
   try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* not allowed */ }
 }
 

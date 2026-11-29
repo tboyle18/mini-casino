@@ -176,7 +176,7 @@ export async function mount({ stage, controls, info, casino }) {
     pg.font = `800 40px Manrope, sans-serif`;
     // As many wins as fit in one strip (phones cap textures at 8192 pixels wide)
     let text = '';
-    for (const l of (lines && lines.length ? lines : ['Mini Casino'])) {
+    for (const l of (lines && lines.length ? lines : ['Casino Simulator'])) {
       const next = `${text}  ✦  ${l}`;
       if (text && pg.measureText(next + '  ').width > 8000) break;
       text = next;
