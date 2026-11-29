@@ -11,8 +11,11 @@ you submit**. Web changes go live without App Review; only native changes need a
   welcome card, pages). The server and storage keys keep their old internal names.
 - Xcode: bundle id `com.tboyle18.casinosimulator`, version 1.0 (1), iPhone only, portrait only,
   iOS 15+.
-- App icon (1024 px, no alpha) and a dark launch screen with the gold spade. Regenerate both
-  with `node scripts/make-icons.mjs`.
+- App icon: the smug chip (1024 px, no alpha), plus three alternate icons (the dealer, table
+  flip, Sharky) picked in Settings → App icon, and a dark launch screen with the gold spade.
+  Regenerate them all with `node scripts/make-icons.mjs`.
+- Signing: team W4D45NWG79, automatic. The bundle id is registered and the App Store Connect
+  record exists (Casino Simulator, SKU `casinosimulator`).
 - `PrivacyInfo.xcprivacy`: no tracking; collects name, email, user ID and gameplay data,
   linked to the user, for app functionality only.
 - `ITSAppUsesNonExemptEncryption = NO`: no export-compliance questions.
@@ -48,8 +51,15 @@ you submit**. Web changes go live without App Review; only native changes need a
 8. **Review notes** (paste in): "Free casino-style game with play money only. No real money,
    no purchases, no cash-out. Tap Play, confirm 18+, then 'Play as a guest' to play without an
    account. Account deletion: Profile → Delete account."
-9. **Archive**: in Xcode, choose "Any iOS Device", then Product → Archive → Distribute App →
-   App Store Connect. For each new upload, bump the Build number in the target's General tab.
+9. **Archive and upload**: in Xcode, choose "Any iOS Device", then Product → Archive → Distribute
+   App → App Store Connect. Or from the terminal (no iPhone needs to be registered: the archive
+   is unsigned and the export signs it for the App Store, bumping the build number itself):
+   `xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination
+   'generic/platform=iOS' -archivePath build/App.xcarchive CODE_SIGNING_ALLOWED=NO archive`, then
+   `xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist
+   ExportOptions.plist -exportPath build/export -allowProvisioningUpdates` with an
+   ExportOptions.plist of method `app-store-connect`, destination `upload`, team W4D45NWG79,
+   signing automatic, manageAppVersionAndBuildNumber true.
 
 ## Review risks to know about
 
