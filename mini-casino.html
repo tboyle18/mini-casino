@@ -548,6 +548,14 @@
   .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; }
   .lcard label.toggle-row { font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: inherit; }
   .toggle-row + .toggle-row { border-top: 1px solid var(--line); }
+  /* Settings → App icon (only in the iPhone app) */
+  .icon-head { display: flex; flex-direction: column; gap: 2px; padding: 12px 0 10px; font-size: 14px; }
+  .icon-head span { color: var(--ink-3); font-size: 13px; }
+  .icon-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-bottom: 12px; }
+  .icon-pick button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+  .icon-pick button img { width: 56px; height: 56px; border-radius: 13px; display: block; }
+  .icon-pick button[aria-pressed="true"] { border-color: var(--gold, #e9c46a); box-shadow: 0 0 0 1px var(--gold, #e9c46a) inset; }
+  .icon-pick button:disabled { opacity: .6; }
   .toggle-row > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .toggle-row b { color: var(--ink); font-size: 16px; }
   .toggle-row > span > span { color: var(--ink-2); font-size: 13px; }
@@ -2104,6 +2112,15 @@
       <label class="toggle-row" id="pf-vibe-row"><span><b>Vibration</b><span id="pf-vibe-sub">A little buzz when you bet, deal and win</span></span><input type="checkbox" id="pf-vibe"></label>
       <label class="toggle-row" id="pf-ads-row" hidden><span><b>Ad offers</b><span>After a loss, offer a short ad to win it back</span></span><input type="checkbox" id="pf-ads"></label>
       <label class="toggle-row"><span><b>Blackjack hints</b><span>Highlight the basic-strategy move</span></span><input type="checkbox" id="pf-hints"></label>
+    </div>
+    <div class="lcard settings icon-card" id="pf-icon-card" hidden>
+      <div class="icon-head"><b>App icon</b><span>Pick the face on your home screen</span></div>
+      <div class="icon-pick" id="pf-icons">
+        <button type="button" data-icon="" aria-pressed="false"><img src="/icons/alt-chip.png" alt="" width="60" height="60"><span>Smug chip</span></button>
+        <button type="button" data-icon="AppIcon-Dealer" aria-pressed="false"><img src="/icons/alt-dealer.png" alt="" width="60" height="60"><span>The dealer</span></button>
+        <button type="button" data-icon="AppIcon-Flip" aria-pressed="false"><img src="/icons/alt-flip.png" alt="" width="60" height="60"><span>Table flip</span></button>
+        <button type="button" data-icon="AppIcon-Sharky" aria-pressed="false"><img src="/icons/alt-shark.png" alt="" width="60" height="60"><span>Sharky</span></button>
+      </div>
     </div>
   </section>
 
@@ -7192,6 +7209,32 @@ function renderSettings() {
   ui.pfHints.checked = !!app.hints;
 }
 
+/* App icon: the iPhone app can swap its home screen icon (AppIconPlugin.swift). The web
+   can't change an installed icon, so the card only shows in the app. */
+const appIconPlugin = () => { try { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.AppIcon || null; } catch (e) { return null; } };
+async function renderAppIcons() {
+  const card = document.getElementById('pf-icon-card');
+  const p = appIconPlugin();
+  if (!p) { card.hidden = true; return; }
+  try {
+    const r = await p.get();
+    card.hidden = !r || !r.supported;
+    const cur = (r && r.name) || '';
+    for (const b of document.querySelectorAll('#pf-icons button')) b.setAttribute('aria-pressed', String(b.dataset.icon === cur));
+  } catch (e) { card.hidden = true; }
+}
+document.getElementById('pf-icons').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-icon]');
+  const p = appIconPlugin();
+  if (!b || !p || b.getAttribute('aria-pressed') === 'true') return;
+  buzz(4);
+  const all = document.querySelectorAll('#pf-icons button');
+  all.forEach(x => { x.disabled = true; });
+  try { await p.set({ name: b.dataset.icon || null }); } catch (err) { /* iOS said no: leave it as it was */ }
+  all.forEach(x => { x.disabled = false; });
+  renderAppIcons();
+});
+
 /* ================= Account =================
    Your email (partly hidden), changing your password, signing out, and deleting it all */
 function maskEmail(email) {
@@ -8719,7 +8762,7 @@ function render() {
   if (v === 'floor' || v === 'home') { try { localStorage.setItem(MODE_KEY, v === 'home' ? '2d' : '3d'); } catch (e) { /* storage unavailable */ } }  if (v !== 'home') purse.shown = wallet.ready ? wallet.balance : null;   // wins elsewhere don't burst when you come back
   if (v === 'home') { renderDaily(); renderWalletCard(); renderTicker(); feedLoad(); renderLbw(); lbLoad(false, 'week'); }
   else if (v === 'profile') renderProfile();
-  else if (v === 'settings') renderSettings();
+  else if (v === 'settings') { renderSettings(); renderAppIcons(); }
   else if (v === 'account') renderAccountPage();
   if (gated) { /* the sign-in card is all there is */ }
   else if (v === 'lobby') renderLobby();
