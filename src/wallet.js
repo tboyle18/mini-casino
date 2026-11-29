@@ -174,6 +174,8 @@ export async function recentWins(sql, now, withTest) {
       and (e->>'a')::numeric >= 20
       and (e->>'at')::bigint > ${now - 3 * 86400000}
       and e->>'w' not like 'Daily bonus%' and e->>'w' not like 'Wallet opened%'
+      and e->>'w' not like 'Loan from Sharky%' and e->>'w' not like 'Washed dishes%'
+      and e->>'w' not like 'Found under a slot%' and e->>'w' not like 'Sold your shoes%'
     order by (e->>'at')::bigint desc
     limit 24`;
   return rows.map(r => ({ name: cleanName(r.name), game: String(r.what || '').split(' · ')[0], amount: Number(r.amount), at: Number(r.at) }));

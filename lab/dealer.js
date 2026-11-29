@@ -9,7 +9,8 @@
 //
 // who: 'gary' (blackjack: three eyes, green visor), 'vlad' (roulette: one huge eye, top hat,
 // noodle neck), 'unit' (the machines: a dented robot), 'duchess' (baccarat: beehive, pearls);
-// on the floor, 'zed' (the bartender: a zombie in a bow tie) and 'penny' (the cashier).
+// on the floor, 'zed' (the bartender: a zombie in a bow tie), 'penny' (the cashier), 'boss' (the pit
+// boss, who slow-claps your big losses: react('clap')) and 'shark' (the loan shark).
 
 import * as THREE from 'three';
 
@@ -27,6 +28,15 @@ const LOOKS = {
   // the cashier on the casino floor: an orange teller with a green visor and a moustache
   penny: { skin: 0xff9a4a, suit: 0x2a2a44, vest: 0x2a2a44, head: [0.36, 0.26, 0.28], neck: 0.04,
     eyes: [[-0.15, 0.06, 0.07], [0.15, 0.06, 0.07]], mouth: 0.13, hat: 'visor', tie: 0xe9b949, stache: true },
+  // the pit boss: big, grey, sunglasses (two black eyes), slicked hair, does a slow clap
+  boss: { skin: 0xc9b8a6, suit: 0x3a3a40, vest: 0x1b1b1f, head: [0.33, 0.3, 0.3], neck: 0.03, shades: true,
+    eyes: [[-0.1, 0.06, 0.07], [0.1, 0.06, 0.07]], mouth: 0.14, hat: '', tie: 0xc8102e },
+  // Sharky: the loan shark, blue-grey with a huge toothy grin, a fin and a top hat
+  shark: { skin: 0x7f98ab, suit: 0x1a1a1a, vest: 0x6b0f1a, head: [0.4, 0.27, 0.3], neck: 0.02, fin: true,
+    eyes: [[-0.2, 0.08, 0.045], [0.2, 0.08, 0.045]], mouth: 0.26, hat: 'top', tie: 0xd23a3a },
+  // Sharky's goon: a wide slab in a black suit and shades, tiny head
+  goon: { skin: 0x6a5646, suit: 0x111114, vest: 0x111114, head: [0.24, 0.2, 0.22], neck: 0.0, shades: true,
+    eyes: [[-0.07, 0.04, 0.05], [0.07, 0.04, 0.05]], mouth: 0.08, hat: '', tie: 0x111114 },
   duchess: { skin: 0xf2a3b8, suit: 0x5a1f4a, vest: 0x5a1f4a, head: [0.38, 0.24, 0.28], neck: 0.03,
     eyes: [[-0.09, 0.05, 0.035], [0.09, 0.05, 0.035]], mouth: 0.12, hat: 'beehive', tie: 0xffffff, pearls: true },
 };
@@ -135,6 +145,23 @@ export function buildDealer(who = 'gary') {
     hive.position.y = L.head[1] * 0.75 + 0.18;
     head.add(hive);
   }
+  if (L.shades) {   // dark lenses over the eyes and a bar across
+    for (const [x, y] of L.eyes.map(e => [e[0], e[1]])) {
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.02, 20).rotateX(Math.PI / 2), black);
+      lens.position.set(x, y, L.head[2] * 0.97);
+      head.add(lens);
+    }
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.015, 0.015), black);
+    bar.position.set(0, L.eyes[0][1] + 0.03, L.head[2] * 0.98);
+    head.add(bar);
+  }
+  if (L.fin) {   // a dorsal fin on top of the head, under the hat brim
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.2, 3), skin);
+    fin.scale.z = 0.3;
+    fin.position.set(0, L.head[1] * 0.75, -L.head[2] * 0.55);
+    fin.rotation.x = -0.5;
+    head.add(fin);
+  }
   if (L.pearls) {
     for (let i = 0; i < 11; i++) {
       const a = Math.PI * (0.15 + 0.7 * (i / 10));
@@ -149,7 +176,7 @@ export function buildDealer(who = 'gary') {
   const red = new THREE.Color(0xff2a2a), baseSkin = new THREE.Color(L.skin);
   function react(mood = 'talk') {
     st.mood = mood;
-    st.until = st.t + (mood === 'talk' ? 1.4 : 1.8);
+    st.until = st.t + (mood === 'talk' ? 1.4 : mood === 'clap' ? 5 : 1.8);
   }
   function update(t, dt) {
     st.t = t;
@@ -159,6 +186,7 @@ export function buildDealer(who = 'gary') {
     head.rotation.z = Math.sin(t * 0.9) * 0.08;
     head.rotation.x = Math.sin(t * 0.7) * 0.05;
     body.scale.y = 1.25 + Math.sin(t * 2.1) * 0.015;
+    arms[0].rotation.x = arms[1].rotation.x = 0;
     arms[0].rotation.z = -0.35 - Math.sin(t * 1.3) * 0.05;
     arms[1].rotation.z = 0.35 + Math.sin(t * 1.1) * 0.05;
     // The mouth flaps while talking or laughing
@@ -172,6 +200,11 @@ export function buildDealer(who = 'gary') {
     } else if (active === 'shock') {
       head.rotation.x = -0.2;
       arms[0].rotation.z = -2.4; arms[1].rotation.z = 2.4;   // hands up
+    } else if (active === 'clap') {   // a slow, sarcastic clap
+      const c = Math.max(0, Math.sin(t * 5));
+      arms[0].rotation.set(-1.25, 0, -0.15 - c * 0.45);
+      arms[1].rotation.set(-1.25, 0, 0.15 + c * 0.45);
+      head.rotation.x = 0.1;
     } else if (active === 'mad') {
       head.rotation.z = Math.sin(t * 40) * 0.08;
       arms[0].rotation.z = -1.6 + Math.sin(t * 25) * 0.4;

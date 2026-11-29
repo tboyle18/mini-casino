@@ -41,7 +41,8 @@ const ALL_STATIONS = [
 /* The free floor has no games any more (they're played from the catalog, through each game's
    lobby): just the bar against the back wall and the cashier on the way out. */
 const BAR_STATION = { id: 'bar', name: 'The Bar', blurb: 'Battery Acid on tap. Sip while you play', color: '#ff5fd2', pos: [0, -3.15], yaw: 0, w: 2.6, h: 2.6, look: 1.25, seat: [1.35, 1.5], seatLook: 1.4 };
-const FREE_STATIONS = [BAR_STATION, ALL_STATIONS.find(s => s.id === 'cashier')];
+const SHARK_STATION = { id: 'shark', name: 'Sharky’s Loans', blurb: 'Instant cash. Terrible terms', color: '#6bc7ff', pos: [-8.3, -1.0], yaw: 0.4, w: 2.2, h: 2.4, look: 1.05, seat: [1.35, 1.4], seatLook: 1.15 };
+const FREE_STATIONS = [SHARK_STATION, BAR_STATION, ALL_STATIONS.find(s => s.id === 'cashier')];
 
 const CSS = `
 .floor-map { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 3; display: flex; justify-content: center; gap: 0; pointer-events: none; transition: opacity .3s; }
@@ -236,7 +237,7 @@ export async function mount({ stage, controls, info, casino }) {
   // ---- Sign posts: a little marquee beside each station ----
   // A crest on top for the game's icon, chasing bulbs round the edge, the name in chunky
   // outlined letters and the pitch on a cream ribbon. The board is cut to shape by its alpha.
-  const ICON = { table: '♠️', threecard: '♣️', war: '⚔️', reddog: '🐶', roulette: '🎡', baccarat: '💎', poker: '🃏', slots: '🎰', plinko: '🦆', crash: '🚀', cashier: '💰', bar: '🍸' };
+  const ICON = { table: '♠️', threecard: '♣️', war: '⚔️', reddog: '🐶', roulette: '🎡', baccarat: '💎', poker: '🃏', slots: '🎰', plinko: '🦆', crash: '🚀', cashier: '💰', bar: '🍸', shark: '🦈' };
   const PW = 640, PH = 480;                       // the board's canvas
   const BODY = { x: 10, y: 112, w: 620, h: 358, r: 40 }, CREST = { x: 320, y: 122, r: 104 };
   const shade = (hex, f) => {                     // mix a #rrggbb colour toward black (f < 1) or white (f > 1)
@@ -1408,6 +1409,7 @@ export async function mount({ stage, controls, info, casino }) {
     // the teller: a monster in a green visor, behind the middle window
     const stand = new THREE.Group();   // its own bob moves its group, so place this one
     teller = buildDealer('penny');
+    crew.push(teller);
     stand.add(teller.group);
     stand.scale.setScalar(1.0);
     stand.position.set(0, 0.84, -0.3);
@@ -1491,6 +1493,23 @@ export async function mount({ stage, controls, info, casino }) {
     g.add(part(new THREE.CylinderGeometry(0.035, 0.045, 0.02, 20), 'chrome', GOLDC, -0.3, CT + 0.04, 0.2));
     g.add(part(new THREE.SphereGeometry(0.035, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), 'chrome', GOLDC, -0.3, CT + 0.05, 0.2));
     g.add(part(box(0.15, 0.03, 0.07), 'paint', 0x6aa86a, 0.78, CT + 0.045, 0.2));
+    // the judgmental ATM beside the cage, printing a receipt
+    const atm = new THREE.Group();
+    atm.add(part(rbox(0.5, 1.5, 0.45, 0.04), 'paint', 0x3a3d44, 0, 0.75, 0));
+    atm.add(part(rbox(0.46, 0.5, 0.08, 0.02), 'dark', 0x1b1d22, 0, 1.18, 0.21));
+    atm.add(part(box(0.34, 0.24, 0.01), 'glow', 0x3a8cff, 0, 1.2, 0.255));
+    atm.add(part(box(0.3, 0.03, 0.012), 'glow', 0xffffff, 0, 1.25, 0.262));
+    atm.add(part(rbox(0.36, 0.06, 0.22, 0.01), 'dark', 0x202228, 0, 0.94, 0.3));
+    for (let i = 0; i < 12; i++) atm.add(part(box(0.05, 0.012, 0.04), 'chrome', 0xcccccc, -0.1 + (i % 3) * 0.1, 0.975, 0.24 + Math.floor(i / 3) * 0.045));
+    atm.add(part(box(0.18, 0.01, 0.02), 'dark', 0x050507, 0, 1.03, 0.227));
+    atm.add(part(box(0.1, 0.16, 0.004), 'paint', 0xfbf8ef, 0, 0.96, 0.232).rotateX(-0.35));
+    atm.add(part(box(0.5, 0.18, 0.46), 'glow', 0x2a6cd6, 0, 1.59, 0));
+    const atmSign = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.125), new THREE.MeshBasicMaterial({ map: signTex('ATM', '#ffffff'), transparent: true, toneMapped: false }));
+    atmSign.position.set(0, 1.59, 0.232);
+    atm.add(atmSign);
+    atm.position.set(W / 2 + 0.42, 0, 0.05);
+    atm.rotation.y = -0.25;
+    g.add(atm);
     bonusCoin = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.03, 32), [M.gold, glowMat(0xffd84a), glowMat(0xffd84a)]);
     bonusCoin.rotation.order = 'YXZ';   // stood on its edge, then spun about the vertical
     bonusCoin.rotation.x = Math.PI / 2;
@@ -1504,6 +1523,9 @@ export async function mount({ stage, controls, info, casino }) {
      regret purple), a pink neon THE BAR sign, stools along the front, and the bartender, a
      zombie in a bow tie, behind the counter. */
   let bartender = null;
+  const crew = [], spectators = [];   // every monster on the floor (updated each frame), and the bar's regulars
+  let laughAt = 0;
+  const pick1 = list => list[Math.floor(Math.random() * list.length)];
   function buildBar() {
     const g = new THREE.Group();
     const p = new THREE.Group();   // the kit's parts, merged into a few meshes at the end
@@ -1540,6 +1562,19 @@ export async function mount({ stage, controls, info, casino }) {
     g.add(sub);
     // the bartender, between the back bar and the counter
     bartender = buildDealer('zed');
+    crew.push(bartender);
+    // two regulars on the stools, laughing at nothing (or you)
+    [['vlad', -1.35], ['duchess', 1.35]].forEach(([who, x]) => {
+      const m = buildDealer(who);
+      const seat = new THREE.Group();
+      seat.add(m.group);
+      seat.scale.setScalar(0.85);
+      seat.position.set(x, 0.6, 0.86);
+      seat.rotation.y = Math.PI;
+      g.add(seat);
+      crew.push(m);
+      spectators.push(m);
+    });
     const stand = new THREE.Group();   // his own bob moves his group, so place this one
     stand.add(bartender.group);
     stand.scale.setScalar(1.55);
@@ -1564,6 +1599,52 @@ export async function mount({ stage, controls, info, casino }) {
     // stools along the front
     for (const x of [-1.35, -0.45, 0.45, 1.35]) g.add(stool(x, 0.78, Math.PI));
     g.add(kit.bake(p));
+    return g;
+  }
+  /* Sharky's corner: a dark paneled screen with a LOANS neon, a little round table with a
+     green banker's lamp and stacks of cash, Sharky behind it in a top hat, and his goon
+     standing by, arms folded (well, as folded as they get). */
+  function buildShark() {
+    const g = new THREE.Group();
+    const p = new THREE.Group();
+    const { part, rbox, box } = kit;
+    p.add(part(box(2.1, 2.3, 0.08), 'paint', 0x14202a, 0, 1.15, -1.0));
+    for (let i = 0; i < 3; i++) p.add(part(rbox(0.6, 1.5, 0.03, 0.02), 'paint', 0x1d2f3d, -0.68 + i * 0.68, 1.0, -0.95));
+    p.add(part(box(2.12, 0.05, 0.1), 'chrome', 0x9fb6c8, 0, 2.3, -1.0));
+    // the table, with cash and a lamp
+    p.add(part(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32), 'paint', 0x1a0f08, 0, 0.78, -0.15));
+    p.add(part(new THREE.CylinderGeometry(0.06, 0.08, 0.76, 12), 'chrome', 0x9fb6c8, 0, 0.38, -0.15));
+    p.add(part(new THREE.CylinderGeometry(0.26, 0.3, 0.03, 24), 'chrome', 0x9fb6c8, 0, 0.015, -0.15));
+    for (let i = 0; i < 4; i++) p.add(part(box(0.16, 0.05 + (i % 2) * 0.03, 0.08), 'paint', 0x5c9a52, -0.32 + i * 0.12, 0.83 + (i % 2) * 0.015, -0.02 + (i % 2) * 0.06));
+    p.add(part(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 8), 'chrome', 0xc9a24a, 0.3, 0.95, -0.3));
+    p.add(part(new THREE.CylinderGeometry(0.06, 0.14, 0.08, 18, 1, true), 'paint', 0x1f6b3a, 0.3, 1.12, -0.22));
+    p.add(part(new THREE.SphereGeometry(0.04, 10, 8), 'glow', 0xfff1b0, 0.3, 1.09, -0.22));
+    g.add(kit.bake(p));
+    const glow = new THREE.PointLight(0xbfffcf, 3, 1.6, 1.3);
+    glow.position.set(0.3, 1.05, -0.1);
+    g.add(glow);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.35), new THREE.MeshBasicMaterial({ map: signTex('LOANS', '#6bc7ff'), transparent: true, depthWrite: false, toneMapped: false }));
+    sign.position.set(0, 2.0, -0.94);
+    g.add(sign);
+    const sub = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.35), new THREE.MeshBasicMaterial({ map: signTex('NO QUESTIONS ASKED', '#ff5d6c'), transparent: true, depthWrite: false, toneMapped: false }));
+    sub.position.set(-0.78, 1.5, -0.9);   // on the panel, beside Sharky’s head
+    sub.scale.setScalar(0.4);
+    g.add(sub);
+    // Sharky, behind the table, and the goon beside him
+    const add = (who, scale, x, y, z, ry = 0) => {
+      const m = buildDealer(who);
+      const hold = new THREE.Group();
+      hold.add(m.group);
+      hold.scale.setScalar(scale);
+      hold.position.set(x, y, z);
+      hold.rotation.y = ry;
+      g.add(hold);
+      crew.push(m);
+      return m;
+    };
+    add('shark', 1.35, -0.05, 0.1, -0.55);
+    add('goon', 1.9, 1.02, 0, -0.7, -0.35);
+    g.add(stool(0, 0.55, Math.PI));   // your seat, across the table
     return g;
   }
   // ---- Casino dressing: the things that make it a room, not just games ----
@@ -1707,7 +1788,6 @@ export async function mount({ stage, controls, info, casino }) {
       at(cocktail(), 5.4, 1.9);
       at(palm(0.8), -4.6, -0.9);
       at(palm(2.6), 6.6, -1.2);
-      at(column(), -8.4, 0.9);
     }
     at(cocktail(), 6.3, -2.6);
     // The left wall: dice, chips, palms
@@ -1751,7 +1831,7 @@ export async function mount({ stage, controls, info, casino }) {
     });
   }
 
-  const builders = { table: buildBlackjack, threecard: buildThreeCard, war: buildWar, reddog: buildRedDog, roulette: buildRoulette, baccarat: buildBaccarat, poker: buildVideoPoker, slots: buildSlots, plinko: buildPlinko, crash: buildRocket, cashier: buildCashier, bar: buildBar };
+  const builders = { table: buildBlackjack, threecard: buildThreeCard, war: buildWar, reddog: buildRedDog, roulette: buildRoulette, baccarat: buildBaccarat, poker: buildVideoPoker, slots: buildSlots, plinko: buildPlinko, crash: buildRocket, cashier: buildCashier, bar: buildBar, shark: buildShark };
   // Where each sign post stands, beside the station and toward the aisle: [x, z] in the
   // station's own frame (it faces +z), and how far the board turns back toward the camera
   // (portrait phones only frame the station itself, so the posts stand inside that frame)
@@ -1759,7 +1839,7 @@ export async function mount({ stage, controls, info, casino }) {
     roulette: [0.95, -0.55, -0.2], baccarat: [-1.0, -0.5, 0.2],   // baccarat's on its far side, clear of video poker
     // the machines: a small post at the cabinet's front-left corner, away from the mini map, [x, z, turn, scale]
     poker: [-0.46, 0.42, 0.3, 0.55], slots: [-0.3, 0.95, 0.15, 0.46], plinko: [-0.66, 0.45, 0.3, 0.6], crash: [-0.5, 0.8, 0.15, 0.55], cashier: [-0.78, 0.5, 0.3, 0.6],
-    bar: [-1.75, 0.75, 0.35, 0.6],
+    bar: [-1.75, 0.75, 0.35, 0.6], shark: [-1.0, 0.6, 0.3, 0.6],
   };
   const posts = [];
   const groups = [];
@@ -1782,6 +1862,61 @@ export async function mount({ stage, controls, info, casino }) {
     groups.push(g);
     DIRS.push(new THREE.Vector3(Math.sin(st.yaw), 0, Math.cos(st.yaw)));
   });
+
+  // ---- The pit boss: strolls the floor, and slow-claps you after a big loss ----
+  let boss = null;
+  const bossAt = new THREE.Vector3(-4, 0, 1.6), bossTo = new THREE.Vector3(5, 0, 1.2);
+  const PATROL = [new THREE.Vector3(-5, 0, 1.6), new THREE.Vector3(5.5, 0, 1.1)];
+  let bossLeg = 1, bossWait = 0, bossClap = 0, bossHold = null;
+  if (!lobby) {
+    const m = buildDealer('boss');
+    bossHold = new THREE.Group();
+    bossHold.add(m.group);
+    bossHold.scale.setScalar(1.7);
+    bossHold.position.copy(bossAt);
+    shadowy(bossHold);
+    scene.add(bossHold);
+    crew.push(m);
+    boss = m;
+  }
+  function walkBoss(now, dt) {
+    if (!boss) return;
+    if (bossClap > 0 && now < bossClap) {   // clapping: face the camera
+      let t = Math.atan2(camera.position.x - bossAt.x, camera.position.z - bossAt.z) - bossHold.rotation.y;
+      bossHold.rotation.y += Math.atan2(Math.sin(t), Math.cos(t)) * Math.min(1, dt * 4);
+      return;
+    }
+    if (bossClap > 0) { bossClap = 0; bossTo.copy(PATROL[bossLeg]); }   // done: back to his rounds
+    if (now < bossWait) return;
+    const d = tmp.subVectors(bossTo, bossAt);
+    const len = d.length();
+    if (len < 0.05) {
+      if (bossClap === -1) { bossClap = now + 6; boss.react('clap'); return; }
+      bossLeg = 1 - bossLeg;
+      bossTo.copy(PATROL[bossLeg]);
+      bossWait = now + 2 + Math.random() * 3;
+      return;
+    }
+    const step = Math.min(len, dt * (bossClap === -1 ? 1.6 : 0.55));
+    bossAt.addScaledVector(d.normalize(), step);
+    bossHold.position.set(bossAt.x, Math.abs(Math.sin(now * 7)) * 0.03, bossAt.z);
+    const want = Math.atan2(d.x, d.z);
+    let turn = want - bossHold.rotation.y;
+    turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+    bossHold.rotation.y += turn * Math.min(1, dt * 6);
+  }
+  // After a big loss the casino says so when the floor opens: he walks over and claps
+  function summonBoss() {
+    if (!boss || !casino.clap) return;
+    const line = casino.clap();
+    if (!line) return;
+    const k = Math.round(THREE.MathUtils.clamp(cam.s, 0, LAST));
+    const st = STATIONS[k];
+    const side = new THREE.Vector3(Math.cos(st.yaw), 0, -Math.sin(st.yaw));
+    bossTo.set(st.pos[0], 0, st.pos[1]).addScaledVector(DIRS[k], 1.9).addScaledVector(side, k === LAST ? -0.8 : 0.8);
+    bossClap = -1;
+    bossWait = 0;
+  }
 
   // Every sign's bulbs in one draw: placed from the boards' final positions
   scene.updateMatrixWorld(true);
@@ -1877,8 +2012,8 @@ export async function mount({ stage, controls, info, casino }) {
     const st = STATIONS[k];
     prevBtn.disabled = k === 0;
     nextBtn.disabled = k === LAST;
-    sitBtn.textContent = locked() ? 'Sign in to play' : st.id === 'cashier' ? (bonusCoin && bonusCoin.visible ? 'Collect $1,000' : 'Open') : st.id === 'bar' ? 'Order a drink' : lobby ? `Play ${st.name}` : 'Play';
-    sitBtn.setAttribute('aria-label', locked() ? 'Sign in to play' : st.id === 'cashier' ? sitBtn.textContent + ' at the cashier' : st.id === 'bar' ? 'Order a drink at the bar' : `Play ${st.name}`);
+    sitBtn.textContent = locked() ? 'Sign in to play' : st.id === 'cashier' ? (bonusCoin && bonusCoin.visible ? 'Collect $1,000' : 'Open') : st.id === 'bar' ? 'Order a drink' : st.id === 'shark' ? 'Talk to Sharky' : lobby ? `Play ${st.name}` : 'Play';
+    sitBtn.setAttribute('aria-label', locked() ? 'Sign in to play' : st.id === 'cashier' ? sitBtn.textContent + ' at the cashier' : st.id === 'bar' ? 'Order a drink at the bar' : st.id === 'shark' ? 'Talk to Sharky, the loan shark' : `Play ${st.name}`);
     dots.forEach((d, i) => { d.classList.toggle('on', i === k); d.setAttribute('aria-current', i === k ? 'true' : 'false'); });
   }
   let glide = null;
@@ -2113,8 +2248,9 @@ export async function mount({ stage, controls, info, casino }) {
     if (governor.tick(nowMs)) aspect = 0;
     fit();
     if (rotor) rotor.rotation.y += dt * 0.9;
-    if (bartender) bartender.update(now, dt);
-    if (teller) teller.update(now, dt);
+    for (const m of crew) m.update(now, dt);
+    walkBoss(now, dt);
+    if (spectators.length && now > laughAt) { laughAt = now + 3 + Math.random() * 5; pick1(spectators).react(Math.random() < 0.6 ? 'laugh' : 'talk'); }
     if (ballPivot) ballPivot.rotation.y -= dt * 2.1;
     for (const b of bulbs) b.material = (b.userData.i + Math.floor(now * 5)) % 3 ? b.userData.on : b.userData.off;
     if (duck) duck.rotation.y = Math.sin(now * 0.8) * 0.4;
@@ -2144,11 +2280,13 @@ export async function mount({ stage, controls, info, casino }) {
   const start = casino.start;
   const at = start ? STATIONS.findIndex(st => st.id === start.at) : -1;
   if (at >= 0) { cam.s = at; if (start.seated || start.hop) cam.seat = 1; }
+  else if (!lobby) cam.s = STATIONS.indexOf(BAR_STATION);   // the free floor opens at the bar
   fit();
   changed();
   pose();
   if (renderer.compileAsync) { try { await renderer.compileAsync(scene, camera); } catch (e) { /* draws anyway */ } }
   raf = requestAnimationFrame(frame);
+  if (!lobby) setTimeout(() => { if (!dead) summonBoss(); }, 1600);
   if (at >= 0) {
     const to = start.hop ? STATIONS.findIndex(st => st.id === start.hop) : -1;
     if (to >= 0) hopCasino(at, to);

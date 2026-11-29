@@ -1814,6 +1814,79 @@
   .bi-meta:empty { display: none; }
   .bi-btns { flex: none; display: flex; flex-direction: column; gap: 6px; }
   .bi-btns .btn { min-width: 76px; }
+
+  /* ---------- More meanness: the goon, the shark, trophies, the advisor, the ATM, the crowd ---------- */
+  .gd-goon { appearance: none; border: 0; cursor: pointer; flex: none; width: 34px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: rgba(120, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 120, 120, .35); animation: gd-goon 2.4s ease-in-out infinite; }
+  .gd-goon[hidden] { display: none; }
+  @keyframes gd-goon { 50% { transform: translateY(-2px) scale(1.06); } }
+  .shark-tile { margin-bottom: 10px; background: linear-gradient(135deg, #0f2a3a, #081521); border-color: rgba(110, 200, 255, .35); box-shadow: 0 0 22px rgba(60, 160, 255, .15) inset; }
+  .shark-tile b, .shark-tile .bt-go { color: #9fdcff; text-shadow: 0 0 10px rgba(80, 180, 255, .6); }
+  .sk-card h2 { margin: 0 0 8px; }
+  .sk-opts { display: grid; gap: 8px; margin-bottom: 8px; }
+  .sk-opts .btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 10px; padding-bottom: 10px; }
+  .sk-opts .btn b { font: 900 20px/1 var(--font-display); }
+  .sk-opts .btn small { color: var(--ink-3); font-size: 12px; }
+  .sk-owe { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .sk-owe span { color: var(--ink-2); font-weight: 700; }
+  .sk-owe b { font: 900 34px/1 var(--font-display); color: #ff8a7a; font-variant-numeric: tabular-nums; }
+  .sk-next { margin: 4px 0 12px; }
+  .sk-borrowed { margin: 8px 0 0; text-align: center; }
+  .tr-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .tr-grid { grid-template-columns: 1fr 1fr; } }
+  .tr-card { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+  .tr-card .tr-em { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 26px; border-radius: 12px; background: rgba(0, 0, 0, .3); filter: grayscale(1); opacity: .55; }
+  .tr-card.got .tr-em { filter: none; opacity: 1; background: rgba(233, 196, 106, .18); box-shadow: inset 0 0 0 1px rgba(233, 196, 106, .45); }
+  .tr-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tr-body b { font: 800 15px/1.2 var(--font-display); }
+  .tr-card:not(.got) .tr-body b { color: var(--ink-2); }
+  .tr-body span { color: var(--ink-2); font-size: 13px; }
+  .tr-body small { color: var(--ink-3); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .tr-card.got .tr-body small { color: var(--gold); }
+  .adv-head { display: flex; align-items: center; gap: 12px; }
+  .adv-head h2 { margin: 0; }
+  .adv-head .fine { margin: 2px 0 0; }
+  .adv-em { font-size: 38px; }
+  .adv-grade { margin-left: auto; min-width: 56px; height: 56px; padding: 0 8px; display: grid; place-items: center; border-radius: 14px; font: 900 28px/1 var(--font-display); color: #ff6b6b; background: rgba(255, 80, 80, .12); box-shadow: inset 0 0 0 2px rgba(255, 107, 107, .5); transform: rotate(-6deg); }
+  .adv-lines { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); font-size: 14px; }
+  .adv-tip { margin: 10px 0 0; font-style: italic; color: var(--ink); }
+  .gatm { background: rgba(4, 3, 8, .7); }
+  .atm-box { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .atm-slot { width: 88%; height: 14px; border-radius: 7px; background: #0b0a0e; box-shadow: inset 0 3px 6px #000, 0 0 0 4px #3a3d44, 0 0 0 6px #23252a; }
+  .atm-slip { width: 80%; margin-top: -20px; padding: 18px 14px 14px; background: #fbf8ef; color: #2a2620; border-radius: 0 0 4px 4px; font: 600 12px/1.45 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+    mask: linear-gradient(#000, #000) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+    animation: atm-print 1.6s steps(14) both; }
+  @keyframes atm-print { from { clip-path: inset(0 0 100% 0); transform: translateY(-14px); } to { clip-path: inset(0); transform: none; } }
+  .atm-row { display: flex; justify-content: space-between; gap: 8px; }
+  .atm-row:first-child { justify-content: center; font-weight: 800; letter-spacing: .08em; }
+  .atm-memo { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed #8a8270; text-transform: none; font-size: 13px; }
+  .atm-bars { height: 22px; margin: 10px 0 6px; background: repeating-linear-gradient(90deg, #2a2620 0 2px, transparent 2px 4px, #2a2620 4px 5px, transparent 5px 8px); }
+  .atm-box .btn { max-width: 260px; }
+  .gfx-crowd { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+  .gc-m { display: flex; flex-direction: column; align-items: center; animation: gc-pop 2.4s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .gc-m span { font-size: 46px; line-height: 1; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .6)); }
+  .gc-m i { font: 900 13px/1 var(--font-display); font-style: normal; padding: 5px 8px; border-radius: 10px; background: #f6efdd; color: #2a2016; margin-bottom: 4px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+  .gfx-crowd.boo .gc-m i, .gfx-crowd.gasp .gc-m i { background: #ffd9d4; color: #6a1410; }
+  @keyframes gc-pop { 0% { transform: translateY(120%); } 18%, 80% { transform: translateY(8%); } 30% { transform: translateY(0) rotate(-4deg); } 45% { transform: translateY(6%) rotate(3deg); } 100% { transform: translateY(130%); } }
+  .gfx-hot { position: fixed; left: 50%; top: 34%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; text-align: center; padding: 16px 22px; border-radius: 18px; background: linear-gradient(#ff8a1f, #e2361c); color: #fff; box-shadow: 0 0 0 3px #ffd36b, 0 0 40px rgba(255, 120, 30, .8); animation: hot-in .5s cubic-bezier(.3, 1.6, .5, 1); max-width: calc(100vw - 32px); }
+  .gfx-hot b { display: block; font: 900 clamp(26px, 8.5vw, 40px)/1 var(--font-display); letter-spacing: .02em; }
+  .gfx-hot span { display: block; margin-top: 6px; font-weight: 800; }
+  .gfx-hot.lie { background: linear-gradient(#3a3a44, #1c1c22); box-shadow: 0 0 0 3px #8a8a99; animation: hot-lie .4s ease-out; }
+  @keyframes hot-in { from { transform: translate(-50%, -50%) scale(.4) rotate(-8deg); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+  @keyframes hot-lie { 0% { transform: translate(-50%, -50%) rotate(0); } 30% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.05); } 100% { transform: translate(-50%, -50%) rotate(-3deg); } }
+  .gfx-shame { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(ellipse at 50% 70%, #2a1d10, #07050a 70%); color: #f0e6d0; text-align: center; padding: 16px; animation: shame-in .4s ease-out; transition: opacity .5s; }
+  .gfx-shame.out { opacity: 0; }
+  .gs-title { font: 900 clamp(28px, 9vw, 44px)/1 var(--font-display); letter-spacing: .08em; color: #ff8a7a; text-shadow: 0 0 18px rgba(255, 80, 60, .5); }
+  .gs-hall { position: relative; width: min(340px, 100%); height: 110px; border-bottom: 4px solid #5a4030; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 40px, transparent 40px 80px); }
+  .gs-door { position: absolute; right: 4px; bottom: 0; font-size: 64px; line-height: 1; display: flex; flex-direction: column; align-items: center; }
+  .gs-door small { font: 900 10px/1 var(--font-display); letter-spacing: .14em; color: #ff4d4d; order: -1; margin-bottom: 4px; }
+  .gs-pair { position: absolute; left: 0; bottom: 2px; font-size: 44px; line-height: 1; display: flex; gap: 2px; animation: shame-walk 2.9s linear forwards; }
+  .gs-pair i { font-style: normal; display: inline-block; animation: shame-bob .35s ease-in-out infinite alternate; }
+  .gs-pair i:last-child { animation-delay: .17s; }
+  .gs-sub { font: 800 16px/1.2 var(--font-display); color: var(--ink-3); font-style: italic; }
+  @keyframes shame-walk { from { transform: translateX(0); } 88% { transform: translateX(calc(min(340px, 100vw - 32px) - 150px)); opacity: 1; } to { transform: translateX(calc(min(340px, 100vw - 32px) - 120px)); opacity: 0; } }
+  @keyframes shame-bob { to { transform: translateY(-5px); } }
+  @keyframes shame-in { from { opacity: 0; } }
 </style>
 
 <div class="wrap" id="app">
@@ -1841,6 +1914,7 @@
     <div class="gd-dealer" id="gd-dealer" aria-hidden="true"></div>
     <div class="gd-say" id="gd-say" aria-live="polite"></div>
     <button class="gd-rage" id="gd-rage"><span class="gd-face" id="gd-rage-face" aria-hidden="true">🙂</span><span class="gd-col"><span class="gd-rtxt" id="gd-rage-txt">Rage</span><span class="gd-meter" aria-hidden="true"><i id="gd-rage-fill"></i></span></span><span class="gd-strikes" id="gd-strikes"></span></button>
+    <button class="gd-goon" id="gd-goon" hidden aria-label="A goon is following you"><span aria-hidden="true">🦍</span></button>
     <button class="gd-cig" id="gd-cig" hidden aria-label="Puff a candy cigarette"><i aria-hidden="true"></i></button>
     <button class="gd-sip" id="gd-sip"><span id="gd-sip-em" aria-hidden="true">🫙</span><b id="gd-sip-n"></b></button>
   </div>
@@ -1876,6 +1950,7 @@
     <div class="section-label" id="arcade">Arcade</div>
     <div class="tiles arcade-tiles" id="arcade-tiles"></div>
     <div class="section-label">After hours</div>
+    <button class="bar-tile shark-tile" id="shark-tile"><span class="bt-em" aria-hidden="true">🦈</span><span class="bt-body"><b>Sharky’s Loans</b><span>Instant cash. 100% interest an hour. Kneecaps not included.</span></span><span class="bt-go" aria-hidden="true">›</span></button>
     <button class="bar-tile" id="bar-tile"><span class="bt-em" aria-hidden="true">🍸</span><span class="bt-body"><b>The Bar</b><span>Battery Acid, Pond Water and Candy Cigarettes. Sip while you play.</span></span><span class="bt-go" aria-hidden="true">›</span></button>
     <div class="home-foot">Play money only · 18+ · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
   </section>
@@ -1888,6 +1963,20 @@
     <div class="section-label">The menu</div>
     <div class="bar-menu" id="bar-menu"></div>
     <p class="fine center">Play money only. Nothing here is real, drinkable or a good idea.</p>
+  </section>
+
+  <!-- ================= Sharky's loans ================= -->
+  <section class="view bar-view shark-view" id="shark-view" hidden>
+    <div class="page-head"><h1>Sharky’s Loans</h1><p>No credit check. No questions. Some kneecaps.</p></div>
+    <div class="bar-keep"><div class="bk-em" aria-hidden="true">🦈</div><p class="bk-say" id="shark-say"></p></div>
+    <div class="lcard sk-card" id="shark-card"></div>
+    <p class="fine center">Play money only. Late payers get a goon. The goon is also play money.</p>
+  </section>
+
+  <!-- ================= Trophy case ================= -->
+  <section class="view" id="trophies-view" hidden>
+    <div class="page-head"><h1>Trophy case</h1><p id="tr-sub"></p></div>
+    <div class="tr-grid" id="tr-grid"></div>
   </section>
 
   <!-- ================= Arcade game (Duck Drop, Duck Rocket) ================= -->
@@ -1970,6 +2059,7 @@
       <div class="lv-xp fine"></div>
       <p class="lv-roast"></p>
     </div>
+    <button class="stats-link" id="pf-trophies"><span class="sl-icon" aria-hidden="true">🏆</span><span class="sl-text"><b>Trophy case</b><span id="pf-tr-sub"></span></span><span class="sl-go" aria-hidden="true">›</span></button>
     <div class="lcard">
       <h2 id="acct-title">Your account</h2>
       <div class="account" id="account"></div>
@@ -2066,6 +2156,11 @@
         <div><b id="rg-bans">0</b><span>Times kicked out</span></div>
         <div><b id="rg-sips">0</b><span>Questionable sips</span></div>
       </div>
+    </div>
+    <div class="lcard adv-card" id="st-advisor">
+      <div class="adv-head"><div class="adv-em" aria-hidden="true">🧛</div><div><h2>Count Spendula</h2><p class="fine">Your financial advisor. Your grade:</p></div><div class="adv-grade" id="adv-grade"></div></div>
+      <ul class="adv-lines" id="adv-lines"></ul>
+      <p class="adv-tip" id="adv-tip"></p>
     </div>
     <div class="stat-hero">
       <div class="sh-label">Net winnings</div>
@@ -3144,6 +3239,7 @@
     <button class="btn primary block" id="gk-bonus" hidden>Collect today’s $1,000</button>
     <button class="gk-opt" id="gk-dishes"><span aria-hidden="true">🍽️</span><span><b>Wash dishes in the kitchen</b><small></small></span></button>
     <button class="gk-opt" id="gk-coins"><span aria-hidden="true">🎰</span><span><b>Search under the slot machines</b><small></small></span></button>
+    <button class="gk-opt" id="gk-shark"><span aria-hidden="true">🦈</span><span><b>Borrow from Sharky</b><small>No credit check. 100% interest an hour.</small></span></button>
     <button class="gk-opt" id="gk-shoes"><span aria-hidden="true">👟</span><span><b>Sell your shoes</b><small></small></span></button>
     <button class="linkbtn" id="gk-leave">Back to the catalog</button>
     <div class="gk-dish-game" id="gk-dish-game" hidden>
@@ -3162,6 +3258,13 @@
     <button class="btn primary block" id="gl-ok">Thanks, I guess</button>
   </div>
 </div>
+<div class="goof-over gatm" id="goof-atm" role="dialog" aria-modal="true" aria-label="ATM receipt" hidden>
+  <div class="atm-box">
+    <div class="atm-slot" aria-hidden="true"></div>
+    <div class="atm-slip" id="atm-slip"></div>
+    <button class="btn primary block" id="atm-ok">Take receipt</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -3178,7 +3281,7 @@ const TEXT_VS = '︎';
 const SOLO_ID = 'solo';
 const WALLET_MAX = 1e15;              // the vault's idea of infinity
 // Which tab each screen belongs to (games have none: they hide the nav bar), and the tabs themselves
-const TAB_OF = { home: 'casino', lobby: 'casino', bar: 'casino', stats: 'stats', history: 'stats', profile: 'profile', learn: 'profile', settings: 'profile', account: 'profile' };
+const TAB_OF = { home: 'casino', lobby: 'casino', bar: 'casino', shark: 'casino', trophies: 'profile', stats: 'stats', history: 'stats', profile: 'profile', learn: 'profile', settings: 'profile', account: 'profile' };
 const TAB_HOME = new Set(['home', 'stats', 'profile']);
 // The pages the 2D casino and the 3D floor share. Opened from the floor (app.hub), they lead
 // back to the floor instead of showing the 2D tab bar.
@@ -3238,7 +3341,7 @@ const ui = {
   homeWallet: $('home-wallet'), dailyLine: $('daily-line'), dailyBtn: $('daily-btn'),
   gateView: $('gate-view'), gateIn: $('gate-in'), gateUp: $('gate-up'), gateLearn: $('gate-learn'),
   goofRow: $('goof-row'), gdDealer: $('gd-dealer'), gdSay: $('gd-say'), gdRage: $('gd-rage'), gdRageFace: $('gd-rage-face'), gdRageFill: $('gd-rage-fill'), gdRageTxt: $('gd-rage-txt'),
-  gdStrikes: $('gd-strikes'), gdCig: $('gd-cig'), gdSip: $('gd-sip'), gdSipEm: $('gd-sip-em'), gdSipN: $('gd-sip-n'), goofFx: $('goof-fx'), goofBan: $('goof-ban'), goofBroke: $('goof-broke'), goofLvl: $('goof-lvl'), barView: $('bar-view'),
+  gdStrikes: $('gd-strikes'), gdCig: $('gd-cig'), gdSip: $('gd-sip'), gdSipEm: $('gd-sip-em'), gdSipN: $('gd-sip-n'), goofFx: $('goof-fx'), goofBan: $('goof-ban'), goofBroke: $('goof-broke'), goofLvl: $('goof-lvl'), barView: $('bar-view'), trophiesView: $('trophies-view'), sharkView: $('shark-view'), goofAtm: $('goof-atm'), gdGoon: $('gd-goon'),
   floorView: $('floor-view'), flGo: $('fl-go'), flAcct: $('fl-acct'), flAv: $('fl-av'), flLb: $('fl-lb'), flSheet: $('fl-sheet'), flSheetDialog: $('fl-sheet-dialog'), flSheetBody: $('fl-sheet-body'), flSheetClose: $('fl-sheet-close'), flStage: $('fl-stage'), flWelcome: $('fl-welcome'), flGuest: $('fl-guest'), flSignin: $('fl-signin'), flInfo: $('fl-info'), flControls: $('fl-controls'),
 
   arcadeGameView: $('arcadegame-view'), agStage: $('ag-stage'), agInfo: $('ag-info'), agChips: $('ag-chips'), agControls: $('ag-controls'), agLow: $('ag-low'),
@@ -3399,7 +3502,7 @@ function buzz(pattern) {
 }
 window.mcBuzz = buzz;   // the 3D games (lab/shared.js) buzz through here too
 function syncLock() {
-  const open = !ui.auth.hidden || !ui.chipsPanel.hidden || !ui.invitePanel.hidden || !ui.rStage.hidden || !ui.flSheet.hidden || !ui.goofBan.hidden || !ui.goofBroke.hidden || !ui.goofLvl.hidden;
+  const open = !ui.auth.hidden || !ui.chipsPanel.hidden || !ui.invitePanel.hidden || !ui.rStage.hidden || !ui.flSheet.hidden || !ui.goofBan.hidden || !ui.goofBroke.hidden || !ui.goofLvl.hidden || !ui.goofAtm.hidden;
   document.body.classList.toggle('locked', open);
 }
 function inviteURL(code) {
@@ -3435,6 +3538,8 @@ function route() {
   else if (h === 'reddog') target = { view: 'reddog', code: '' };
   else if (h === 'learn') target = { view: 'learn', code: '' };
   else if (h === 'bar') target = { view: 'bar', code: '' };
+  else if (h === 'trophies') target = { view: 'trophies', code: '' };
+  else if (h === 'shark') target = { view: 'shark', code: '' };
   else if (/^play-[a-z]+$/.test(h) && FLOOR_GO[h.slice(5)]) target = { view: 'floor', code: h.slice(5) };   // a game's 3D lobby
   else if (/^learn-[a-z]+$/.test(h)) target = { view: 'learn', code: h.slice(6) };
   else if (/^table-[a-z0-9]{4,12}$/.test(h)) target = { view: 'table', code: h.slice(6) };
@@ -4196,8 +4301,9 @@ async function claimDaily(at) {
     if (d.wallet) walletFrom(d.wallet);
     if (d.ok) {
       buzz([15, 50, 25]);
+      setTimeout(atmReceipt, at === 'cashier' || at === 'popup' ? 2800 : 400);
       if (at === 'cashier' || at === 'popup') bigWin(0, 1000, at === 'cashier' ? 'Cashier · Daily bonus' : 'Daily bonus', 'payday', 250);
-      else toast('Daily bonus: +$1,000. See you tomorrow.');
+      else toast('Daily bonus: +$1,000. Your mom would be so proud. (She would not.)');
     }
   } catch (e) {
     /* tried again next time the app comes back to the front */
@@ -4467,10 +4573,10 @@ function statsSave() {
   cloudMarkDirty();
 }
 // A winning round extends the streak, a losing one ends it, a push leaves it alone
-function statsStreak(net) {
+function statsStreak(net, bet = 0) {
   if (net > 0) { stats.streak++; stats.best = Math.max(stats.best, stats.streak); }
   else if (net < 0) stats.streak = 0;
-  goofRound(net);   // rage, XP and the dealer's opinion
+  goofRound(net, bet);   // rage, XP and the dealer's opinion
 }
 function recordRoulette(result, wagered, payout) {
   const r = stats.rl;
@@ -4482,7 +4588,7 @@ function recordRoulette(result, wagered, payout) {
   r.biggest = Math.max(r.biggest, net);
   r.landed[result] = (r.landed[result] || 0) + 1;
   if (payout > 0) r.paid[result] = (r.paid[result] || 0) + payout;
-  statsStreak(net);
+  statsStreak(net, wagered);
   statsSave();
 }
 function recordPoker(rank, wagered, payout) {
@@ -4494,7 +4600,7 @@ function recordPoker(rank, wagered, payout) {
   if (net > 0) p.wins++;
   p.biggest = Math.max(p.biggest, net);
   if (rank) p.made[rank.key] = (p.made[rank.key] || 0) + 1;
-  statsStreak(net);
+  statsStreak(net, wagered);
   statsSave();
 }
 function recordBaccarat(live) {
@@ -4507,7 +4613,7 @@ function recordBaccarat(live) {
   else if (net < 0) b.lost++;
   b.biggest = Math.max(b.biggest, net);
   b[live.winner === 'player' ? 'P' : live.winner === 'banker' ? 'B' : 'T']++;
-  statsStreak(net);
+  statsStreak(net, live.total);
   statsSave();
 }
 function recordWar(live, o) {
@@ -4520,7 +4626,8 @@ function recordWar(live, o) {
   w.biggest = Math.max(w.biggest, o.net);
   if (live.choice === 'war') { w.wars++; if (o.won) w.warsWon++; }
   if (live.choice === 'surrender') w.surrenders++;
-  statsStreak(o.net);
+  statsStreak(o.net, live.total);
+  if (live.choice === 'surrender') crowdReact('boo');
   statsSave();
 }
 // The shared part of recording a hand at a table game
@@ -4531,12 +4638,12 @@ function recordTable(t, wagered, net) {
   if (net > 0) t.won++;
   else if (net < 0) t.lost++;
   t.biggest = Math.max(t.biggest, net);
-  statsStreak(net);
+  statsStreak(net, wagered);
 }
 function recordThreeCard(h, o) {
   const t = stats.tc;
   recordTable(t, h.total, o.net);
-  if (h.choice === 'fold') t.folds++;
+  if (h.choice === 'fold') { t.folds++; crowdReact('boo'); }
   if (h.pair && TC_PAIR_PLUS[o.me.key]) t.pairPlus++;
   statsSave();
 }
@@ -4574,7 +4681,7 @@ function recordBlackjackRound(T) {
   const net = R.net[me];
   b.net += net;
   b.biggest = Math.max(b.biggest, net);
-  statsStreak(net);
+  statsStreak(net, R.hands.filter(x => x.uid === me).reduce((a, h) => a + h.bet, 0));
   statsSave();
   // A natural blackjack gets the celebration once the cards have landed (each round once:
   // stats.seen above)
@@ -6333,9 +6440,9 @@ function arcClose() {
    to sit, and its own screen opens. From a seat, the top bar's Floor button stands you back
    up on the floor, and its arrows glide you through the floor into the next seat. */
 const FLOOR_ORDER = ['table', 'threecard', 'war', 'reddog', 'roulette', 'baccarat', 'poker', 'slots', 'plinko', 'crash', 'cashier'];   // as lab/floor.js lays them out
-const FLOOR_NAME = { table: 'Blackjack', threecard: 'Three Card', war: 'Casino War', reddog: 'Red Dog', roulette: 'Roulette', baccarat: 'Baccarat', poker: 'Video Poker', slots: 'Slot Machines', plinko: 'Duck Drop', crash: 'Duck Rocket', cashier: 'Cashier', bar: 'The Bar' };
-const FLOOR_GO = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcade-slots', plinko: 'arcade-plinko', crash: 'arcade-crash', cashier: 'stats', bar: 'bar' };
-const FLOOR_TARGET = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcadegame', plinko: 'arcadegame', crash: 'arcadegame', cashier: 'stats', bar: 'bar' };   // route()'s view for each
+const FLOOR_NAME = { table: 'Blackjack', threecard: 'Three Card', war: 'Casino War', reddog: 'Red Dog', roulette: 'Roulette', baccarat: 'Baccarat', poker: 'Video Poker', slots: 'Slot Machines', plinko: 'Duck Drop', crash: 'Duck Rocket', cashier: 'Cashier', bar: 'The Bar', shark: 'Sharky’s Loans' };
+const FLOOR_GO = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcade-slots', plinko: 'arcade-plinko', crash: 'arcade-crash', cashier: 'stats', bar: 'bar', shark: 'shark' };
+const FLOOR_TARGET = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcadegame', plinko: 'arcadegame', crash: 'arcadegame', cashier: 'stats', bar: 'bar', shark: 'shark' };   // route()'s view for each
 const FLOOR_VIEW = { ...FLOOR_TARGET, table: 'table' };   // app.view while you're at each one
 const fl = { inst: null, loading: false, token: 0, start: null, lobby: null };   // lobby: the one station shown, or null for the whole floor
 // The catalog's games, by the floor station that plays them
@@ -6420,7 +6527,7 @@ async function floorEnsure() {
     const mod = await import('/lab/embed.js');
     const floor = await mod.floor();
     if (mine !== fl.token) return;
-    const inst = await floor.mount({ stage: ui.flStage, controls: ui.flControls, info: ui.flInfo, casino: { start, lobby: fl.lobby, back: lobbyBack, sit: floorSit, pickSlot: () => flPopOpen('slots'), bonusReady, collect: () => claimDaily('cashier'), locked: () => !signedIn(), ask: floorAsk } });
+    const inst = await floor.mount({ stage: ui.flStage, controls: ui.flControls, info: ui.flInfo, casino: { start, lobby: fl.lobby, back: lobbyBack, sit: floorSit, pickSlot: () => flPopOpen('slots'), bonusReady, collect: () => claimDaily('cashier'), locked: () => !signedIn(), ask: floorAsk, clap: pitBossClap } });
     inst.setTicker && inst.setTicker(floorTickerLines());
     if (mine !== fl.token) { inst.dispose(); return; }
     fl.inst = inst;
@@ -7580,9 +7687,12 @@ const BAR_ITEMS = {
   'candy-cigs': { name: 'Candy Cigarettes', em: '🍬', price: 20, kind: 'cig', puffs: 10, rage: 8, blurb: 'A pack of ten. You look so cool. They are chalk.',
     lines: ['*chalky inhale*. So cool.', 'You blow out nothing. Iconic.', 'You know these are candy, right?', 'Very noir of you.', 'The dealer is impressed. (He isn’t.)'] },
   mustache: { name: 'Fake Mustache', em: '🥸', price: 100, kind: 'mustache', blurb: 'A flawless disguise. Gets you past Security once.' },
-  'rabbit-foot': { name: '“Lucky” Rabbit’s Foot', em: '🐾', price: 77, kind: 'foot', blurb: 'Does absolutely nothing. We checked. Carry it anyway.' },
+  'rabbit-foot': { name: '“Lucky” Rabbit’s Foot', em: '🐾', price: 77, kind: 'charm', blurb: 'Does absolutely nothing. We checked. Carry it anyway.' },
+  'lucky-penny': { name: '“Lucky” Penny', em: '🪙', price: 7, kind: 'charm', blurb: 'Found face down in the parking lot. Still counts, apparently.' },
+  'blessed-chip': { name: '“Blessed” Chip', em: '🧿', price: 50, kind: 'charm', blurb: 'Blessed by a guy in the lobby. He seemed official.' },
 };
-const BAR_ORDER = ['battery-acid', 'sludge', 'pond-water', 'jet-fuel', 'liquid-regret', 'expired-milk', 'candy-cigs', 'mustache', 'rabbit-foot'];
+const BAR_ORDER = ['battery-acid', 'sludge', 'pond-water', 'jet-fuel', 'liquid-regret', 'expired-milk', 'candy-cigs', 'mustache', 'rabbit-foot', 'lucky-penny', 'blessed-chip'];
+const CHARMS = ['rabbit-foot', 'lucky-penny', 'blessed-chip'];
 
 // Levels: the more you play, the worse it sounds
 const LEVELS = [
@@ -7624,21 +7734,33 @@ const ROAST = {
   sip: ['Is that… battery acid?', 'Classy.', 'Drink responsibly. Or don’t. I’m not your dad.', 'You’re going to regret that sip.'],
   broke: ['You’re broke. Like, actually broke.', 'Zero dollars. I’m almost sad for you.'],
   hello: ['Oh. It’s you again.', 'Back for more punishment?', 'Look who crawled back.', 'Sit. Lose. Repeat.', 'Your usual seat is warm. Somehow.'],
-  foot: ['The rabbit’s foot did nothing. As advertised.', 'Should’ve rubbed the foot harder.'],
+  foot: ['The rabbit’s foot did nothing. As advertised.', 'Should’ve rubbed the foot harder.', 'Your lucky penny says hi.', 'Wow, the blessed chip really came through. Not.', 'Superstition: 0. House: everything.'],
+  chase: ['Ah yes, the “win it all back” strategy. Classic.', 'Doubling down on a loss. Bold. Stupid, but bold.', 'Chasing it? I love chasers. They pay my rent.', 'Bigger bet, same you.'],
+  goon: ['Your friend in the back says hi.', 'Big guy behind you looks impatient.', 'Pay Sharky. Seriously. That guy’s staring.'],
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
+// The goofy state: rage and strikes, then everything the achievements count (all numbers),
+// and the drink in your hand, achievements, what you've opened at the bar and your charms
 function freshGoof() {
-  return { xp: 0, rage: 0, rageAt: 0, strikes: 0, ban: 0, flips: 0, bans: 0, bribes: 0, sips: 0, lossRun: 0, log: [], drink: null, cig: 0, foot: false };
+  const g = { log: [], drink: null, ach: {}, opened: {}, charms: {} };
+  for (const k of ['xp', 'rage', 'rageAt', 'strikes', 'ban', 'flips', 'bans', 'bribes', 'sips', 'lossRun', 'cig',
+    'lost', 'maxRun', 'chases', 'lastBet', 'lastNet', 'fakes', 'fakeAt', 'flipDrunk', 'stache', 'puffs', 'coincidence', 'broke', 'speedrun',
+    'dishes', 'shoes', 'atms', 'bonusAt', 'claps', 'clapAt', 'bigLossAt', 'bigLoss', 'loans', 'repaid', 'gooned']) g[k] = 0;
+  return g;
 }
 function goofLoad(d) {
   const g = freshGoof();
   if (!d || typeof d !== 'object') return g;
-  for (const k of ['xp', 'rage', 'rageAt', 'strikes', 'ban', 'flips', 'bans', 'bribes', 'sips', 'lossRun', 'cig']) g[k] = finite(d[k]);
+  for (const k of Object.keys(g)) if (typeof g[k] === 'number') g[k] = finite(d[k]);
   g.rage = Math.max(0, Math.min(100, g.rage));
   g.strikes = Math.max(0, Math.min(2, g.strikes));
-  g.foot = !!d.foot;
+  const obj = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+  for (const [k, v] of Object.entries(obj(d.ach))) if (ACH.some(a => a[0] === k) && Number.isFinite(v)) g.ach[k] = v;
+  for (const [k, v] of Object.entries(obj(d.opened))) if (BAR_ITEMS[k] && Number.isFinite(v) && v > 0) g.opened[k] = Math.floor(v);
+  for (const k of CHARMS) if (obj(d.charms)[k]) g.charms[k] = 1;
+  if (d.foot) g.charms['rabbit-foot'] = 1;   // from before there were three charms
   if (d.drink && BAR_ITEMS[d.drink.id] && BAR_ITEMS[d.drink.id].kind === 'drink' && d.drink.sips > 0) g.drink = { id: d.drink.id, sips: Math.min(20, Math.floor(d.drink.sips)) };
   if (Array.isArray(d.log)) g.log = d.log.filter(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])).slice(-120).map(p => [p[0], Math.max(0, Math.min(100, p[1])), p[2] ? 1 : 0]);
   return g;
@@ -7667,13 +7789,21 @@ const rageFace = r => (r >= 100 ? '🤬' : r >= 75 ? '😡' : r >= 50 ? '😠' :
 const goofBanned = () => goof().ban > Date.now();
 
 // Every round at every game ends here (statsStreak)
-function goofRound(net) {
+function goofRound(net, bet = 0) {
   if (!signedIn()) return;
   const g = goof();
   const before = goofLevel(g.xp).n;
   let r = rageNow();
+  // Chasing a loss: doubling up right after losing
+  const chase = bet > 0 && g.lastNet < 0 && g.lastBet > 0 && bet >= g.lastBet * 2;
+  if (chase) { g.chases++; r += 8; }
+  g.lastBet = bet;
+  g.lastNet = net;
   if (net < 0) {
+    g.lost = Math.round((g.lost - net) * 100) / 100;
+    if (-net >= 250) { g.bigLossAt = Date.now(); g.bigLoss = -net; }
     g.lossRun++;
+    g.maxRun = Math.max(g.maxRun, g.lossRun);
     r += 14 + Math.min(24, (g.lossRun - 1) * 6);
     g.xp += 15;
   } else if (net > 0) {
@@ -7685,11 +7815,18 @@ function goofRound(net) {
   rageSet(r);
   // The dealer has thoughts
   if (g.rage >= 100 && !wasFull) dealerSay(pick(ROAST.full), 'mad');
-  else if (net < 0 && g.foot && Math.random() < 0.2) dealerSay(pick(ROAST.foot));
+  else if (chase) dealerSay(pick(ROAST.chase), 'laugh');
+  else if (net < 0 && CHARMS.some(c => g.charms[c]) && Math.random() < 0.25) dealerSay(pick(ROAST.foot));
+  else if (loanLate() && Math.random() < 0.25) dealerSay(pick(ROAST.goon), 'shock');
   else if (net < 0 && g.lossRun >= 3) dealerSay(pick(ROAST.streak).replace('{n}', g.lossRun), 'laugh');
   else if (net < 0) dealerSay(pick(ROAST.loss), 'laugh');
   else if (net > 0) dealerSay(pick(ROAST.win), 'shock');
   else dealerSay(pick(ROAST.push));
+  if (net > 0 && CHARMS.every(c => g.charms[c])) g.coincidence++;
+  // The crowd shows up for big money; the hot-streak banner shows up to lie to you
+  if (bet >= 200 || Math.abs(net) >= 500) setTimeout(() => crowdReact(net > 0 ? 'ooh' : net < 0 ? 'gasp' : 'boo'), 500);
+  if (net < 0 && g.lossRun >= 3 && Date.now() - g.fakeAt > 120000 && Math.random() < 0.4) setTimeout(fakeStreak, 1100);
+  checkAch();
   const after = goofLevel(g.xp);
   if (after.n > before) setTimeout(() => levelUp(after), 1400);
   clearTimeout(goofRound.t);
@@ -7731,6 +7868,9 @@ function goofRender() {
   ui.gdCig.hidden = !(g.cig > 0);
   ui.gdStrikes.textContent = g.strikes ? '✕'.repeat(g.strikes) : '';
   ui.gdStrikes.setAttribute('aria-label', g.strikes ? `${g.strikes} of 3 strikes` : '');
+  const late = loanLate();
+  ui.gdGoon.hidden = !late;
+  if (late && !g.gooned) { g.gooned = 1; statsSave(); checkAch(); }
   dealerEnsure();
   goofOverlays();
 }
@@ -7772,6 +7912,7 @@ function goofSip() {
   g.drink.sips--;
   g.sips++;
   rageSet(rageNow() - d.rage);
+  checkAch();
   const last = g.drink.sips <= 0;
   if (last) g.drink = null;
   statsSave();
@@ -7784,7 +7925,9 @@ function goofPuff() {
   const g = goof(), c = BAR_ITEMS['candy-cigs'];
   if (!(g.cig > 0)) return;
   g.cig--;
+  g.puffs++;
   rageSet(rageNow() - c.rage);
+  checkAch();
   statsSave();
   buzz(6);
   puffFx();
@@ -7835,6 +7978,7 @@ async function goofFlip() {
   const strike = g.strikes;
   const out = strike >= 3;
   if (out) { g.strikes = 0; g.bans++; g.ban = Date.now() + 10 * 60 * 1000; }
+  if (g.drink) g.flipDrunk++;
   rageSet(25, true);
   g.lossRun = 0;
   statsSave();
@@ -7842,6 +7986,8 @@ async function goofFlip() {
   const view = document.querySelector('.view:not([hidden])');
   await flipAnim(view, out ? 'Security is on the way…' : `Strike ${strike} of 3 · Security has been notified`);
   dealerSay(pick(ROAST.flip).replace('{n}', strike), 'shock');
+  if (out) await walkOfShame();
+  checkAch();
   flipping = false;
   goofRender();
 }
@@ -7948,7 +8094,8 @@ async function bribeGuard() {
     g.ban = 0; g.bribes++; rageSet(0);
     statsSave();
     delete ui.goofBan.dataset.line;
-    toast(pick(['The guard pockets it. “I didn’t see you.”', '“Pleasure doing business.” He winks. Gross.', 'He counts it twice. You’re in.']));
+    toast(pick(['The guard pockets it and opens the side door. “I didn’t see you.”', '“Pleasure doing business.” He winks and lets you in the side door. Gross.', 'He counts it twice. In through the kitchen. You’re in.']));
+    checkAch();
     buzz([10, 40, 20]);
   } else if (d.error === 'broke') toast(`You can’t afford the bribe (${moneyFull(d.price)}). Wait it out.`);
   else toast('The guard didn’t take it. Try again.');
@@ -7960,7 +8107,9 @@ async function wearStache() {
   const d = await goofApi({ act: 'open', item: 'mustache' });
   if (d.ok) {
     goof().ban = 0;
+    goof().stache++;
     statsSave();
+    checkAch();
     delete ui.goofBan.dataset.line;
     toast('“Welcome, new stranger I have never seen before.” Flawless disguise.');
   } else toast('You don’t have a mustache. Tragic.');
@@ -7971,6 +8120,13 @@ function brokeCheck(fromRound) {
   const was = brokeCheck.on;
   brokeCheck.on = !!(wallet.ready && wallet.real < 1 && wallet.held <= 0);
   if (brokeCheck.on && !was && fromRound && goofShows()) dealerSay(pick(ROAST.broke), 'laugh');
+  if (brokeCheck.on && !was && signedIn()) {
+    const g = goof();
+    g.broke++;
+    if (g.bonusAt && Date.now() - g.bonusAt < 5 * 60 * 1000) g.speedrun++;
+    statsSave();
+    checkAch();
+  }
   if (brokeCheck.on !== was) goofOverlays();
 }
 brokeCheck.on = false;
@@ -8000,6 +8156,10 @@ async function goofEarn(kind) {
     const say = { dishes: `Shift done. +${moneyFull(d.pay)}. The chef says you’re “adequate.”`, coins: d.pay >= 20 ? `JACKPOT: ${moneyFull(d.pay)} under the machine. And a gum wrapper.` : `You found ${moneyFull(d.pay)} and a sticky mystery.`, shoes: `Sold your shoes for ${moneyFull(d.pay)}. The floor is sticky.` }[kind];
     toast(say);
     buzz([10, 40, 20]);
+    if (kind === 'dishes') goof().dishes++;
+    if (kind === 'shoes') goof().shoes++;
+    statsSave();
+    checkAch();
   } else if (d.error === 'wait') toast('Someone’s already down there. Try again soon.');
   else if (d.error === 'tired') toast('Five shifts is the limit. Your hands are prunes.');
   else if (d.error === 'barefoot') toast('You only had one pair.');
@@ -8060,7 +8220,7 @@ function renderBar() {
   const bits = [];
   bits.push(d ? `<b>${d.em} ${esc(d.name)}</b> · ${g.drink.sips} sip${g.drink.sips === 1 ? '' : 's'} left` : '<b>No drink equipped</b>');
   if (g.cig > 0) bits.push(`🍬 Candy cigarettes · ${g.cig} left`);
-  if (g.foot) bits.push('🐾 Carrying a rabbit’s foot (useless)');
+  for (const c of CHARMS) if (g.charms[c]) bits.push(`${BAR_ITEMS[c].em} Carrying a ${BAR_ITEMS[c].name.replace(/“|”/g, '')} (useless)`);
   hand.innerHTML = bits.map(b => `<div>${b}</div>`).join('');
   document.getElementById('bar-say').textContent = pick(['What’ll it be? Don’t answer that. Everything’s bad.', 'We’ve got a special on Battery Acid. It’s always on special.', 'No refunds. No questions. No health inspector.', 'You look like you need a Liquid Regret.', 'The pond water is “fresh.” Don’t ask from where.']);
   const list = document.getElementById('bar-menu');
@@ -8072,7 +8232,7 @@ function renderBar() {
     row.innerHTML = `<div class="bi-em" aria-hidden="true">${it.em}</div><div class="bi-body"><b></b><p></p><span class="bi-meta"></span></div><div class="bi-btns"></div>`;
     row.querySelector('b').textContent = it.name;
     row.querySelector('p').textContent = it.blurb;
-    row.querySelector('.bi-meta').textContent = [it.kind === 'drink' ? `${it.sips} sip${it.sips === 1 ? '' : 's'}` : it.kind === 'cig' ? `${it.puffs} puffs` : '', own ? `You have ${own}` : ''].filter(Boolean).join(' · ');
+    row.querySelector('.bi-meta').textContent = [it.kind === 'drink' ? `${it.sips} sip${it.sips === 1 ? '' : 's'}` : it.kind === 'cig' ? `${it.puffs} puffs` : it.kind === 'charm' ? '+0% luck · +100% confidence' : '', own ? `You have ${own}` : ''].filter(Boolean).join(' · ');
     const btns = row.querySelector('.bi-btns');
     const buy = document.createElement('button');
     buy.className = 'btn small primary';
@@ -8084,8 +8244,8 @@ function renderBar() {
     if (own && it.kind !== 'mustache') {
       const use = document.createElement('button');
       use.className = 'btn small';
-      use.textContent = it.kind === 'drink' ? 'Drink' : it.kind === 'cig' ? 'Open' : g.foot ? 'Carrying' : 'Carry';
-      use.disabled = goofBusy || (it.kind === 'foot' && g.foot);
+      use.textContent = it.kind === 'drink' ? 'Drink' : it.kind === 'cig' ? 'Open' : g.charms[id] ? 'Carrying' : 'Carry';
+      use.disabled = goofBusy || (it.kind === 'charm' && !!g.charms[id]);
       use.addEventListener('click', () => barUse(id));
       btns.appendChild(use);
     }
@@ -8109,8 +8269,10 @@ async function barUse(id) {
   if (!d.ok) { toast('You don’t have one of those.'); render(); return; }
   if (it.kind === 'drink') { g.drink = { id, sips: it.sips }; toast(`${it.em} ${it.name} in hand. Tap the cup during a game to sip.`); }
   else if (it.kind === 'cig') { g.cig += it.puffs; toast('Candy cigarettes out. Tap one during a game. Look cool.'); }
-  else if (it.kind === 'foot') { g.foot = true; toast('Rabbit’s foot in your pocket. Still does nothing.'); }
+  else if (it.kind === 'charm') { g.charms[id] = 1; toast(`${it.em} ${it.name} in your pocket. +0% luck. Confidence +100%.`); }
+  g.opened[id] = (g.opened[id] || 0) + 1;
   statsSave();
+  checkAch();
   render();
 }
 
@@ -8125,6 +8287,9 @@ function renderGoofCards() {
     lv.querySelector('.lv-fill').style.width = Math.min(100, ((g.xp - L.from) / (L.to - L.from)) * 100) + '%';
     lv.querySelector('.lv-xp').textContent = `${num(g.xp - L.from)} / ${num(L.to - L.from)} XP to level ${L.n + 1}`;
   }
+  const tr = document.getElementById('pf-tr-sub');
+  if (tr) tr.textContent = `${ACH.filter(a => g.ach[a[0]]).length} of ${ACH.length} unlocked · see what’s still locked`;
+  renderAdvisor();
   const rep = document.getElementById('st-rage');
   if (rep) {
     document.getElementById('rg-flips').textContent = num(g.flips);
@@ -8166,11 +8331,316 @@ function rageChart(box, log) {
   svg.addEventListener('pointerleave', () => { tip.hidden = true; cross.hidden = true; dot.hidden = true; });
 }
 
+/* ---------- Extra meanness: achievements, the ATM, the loan shark, the crowd ---------- */
+// Achievements: every one is visible in the trophy case before you earn it. None are good.
+const ACH = [
+  ['first-loss', '💸', 'First of Many', 'Lose a round.', g => g.lost > 0],
+  ['donor', '🎗️', 'Donor', 'Lose $10,000 in total.', g => g.lost >= 10000],
+  ['wing', '🏛️', 'Has a Wing Named After Them', 'Lose $100,000 in total.', g => g.lost >= 100000],
+  ['pileup', '🚗', 'Ten-Car Pileup', 'Lose 10 rounds in a row.', g => g.maxRun >= 10],
+  ['chaser', '🏃', 'Win It All Back', 'Double your bet right after a loss, 5 times.', g => g.chases >= 5],
+  ['fell', '🔥', 'Fell For It', 'Believe in a hot streak 3 times.', g => g.fakes >= 3],
+  ['crashed', '🪑', 'Crashed Out', 'Flip your first table.', g => g.flips >= 1],
+  ['committed', '🍹', 'Committed', 'Flip a table with a drink in your hand.', g => g.flipDrunk >= 1],
+  ['offender', '💂', 'Repeat Offender', 'Get kicked out by Security.', g => g.bans >= 1],
+  ['corrupt', '💰', 'Corruption', 'Bribe the guard 3 times.', g => g.bribes >= 3],
+  ['disguise', '🥸', 'Master of Disguise', 'Sneak back in wearing the fake mustache.', g => g.stache >= 1],
+  ['regret', '🍷', 'Sponsored by Regret', 'Pour yourself 10 Liquid Regrets.', g => (g.opened['liquid-regret'] || 0) >= 10],
+  ['hydrated', '🥤', 'Hydrated (Technically)', 'Take 50 sips of anything.', g => g.sips >= 50],
+  ['smoker', '🍬', 'Chain Smoker (Candy)', 'Puff 30 candy cigarettes.', g => g.puffs >= 30],
+  ['superstitious', '🧿', 'Superstitious', 'Carry all three lucky charms.', g => CHARMS.every(c => g.charms[c])],
+  ['coincidence', '🍀', 'Pure Coincidence', 'Win a round while carrying all three charms.', g => g.coincidence >= 1],
+  ['rock', '🪨', 'Rock Bottom', 'Hit $0.', g => g.broke >= 1],
+  ['speedrun', '⏱️', 'Speedrun', 'Go broke within 5 minutes of collecting the daily bonus.', g => g.speedrun >= 1],
+  ['dishes', '🍽️', 'Dishpan Hands', 'Wash dishes 5 times.', g => g.dishes >= 5],
+  ['barefoot', '👟', 'Barefoot and Broke', 'Sell your shoes.', g => g.shoes >= 1],
+  ['receipt', '🧾', 'Keep the Receipt', 'Get roasted by the ATM 7 times.', g => g.atms >= 7],
+  ['clap', '👏', 'Standing Ovation', 'Earn a slow clap from the pit boss.', g => g.claps >= 1],
+  ['shark', '🦈', 'In Too Deep', 'Borrow from the loan shark.', g => g.loans >= 1],
+  ['goon', '🦍', 'Personal Security', 'Get followed around by a goon.', g => g.gooned >= 1],
+  ['kneecaps', '🦵', 'Kneecaps Intact', 'Pay the loan shark back in full.', g => g.repaid >= 1],
+  ['folklore', '📜', 'Final Boss of Bad Decisions', 'Reach level 17.', g => goofLevel(g.xp).n >= 17],
+];
+function checkAch() {
+  const g = goof();
+  let got = 0;
+  for (const [id, em, name, , test] of ACH) {
+    if (g.ach[id]) continue;
+    let ok = false;
+    try { ok = test(g); } catch (e) { /* not yet */ }
+    if (!ok) continue;
+    g.ach[id] = Date.now();
+    setTimeout(() => toast(`🏆 Achievement unlocked: ${em} ${name}`), 600 + got * 2600);
+    got++;
+  }
+  if (got) { statsSave(); buzz([10, 30, 10]); }
+}
+function renderTrophies() {
+  const g = goof();
+  const have = ACH.filter(a => g.ach[a[0]]).length;
+  document.getElementById('tr-sub').textContent = `${have} of ${ACH.length} unlocked. None of these are good.`;
+  document.getElementById('tr-grid').replaceChildren(...ACH.map(([id, em, name, how]) => {
+    const at = g.ach[id];
+    const c = document.createElement('div');
+    c.className = 'tr-card' + (at ? ' got' : '');
+    c.innerHTML = '<div class="tr-em" aria-hidden="true"></div><div class="tr-body"><b></b><span></span><small></small></div>';
+    c.querySelector('.tr-em').textContent = at ? em : '🔒';
+    c.querySelector('b').textContent = name;
+    c.querySelector('span').textContent = how;
+    c.querySelector('small').textContent = at ? `Unlocked ${new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' })}` : 'Locked';
+    c.setAttribute('aria-label', `${name}: ${how} ${at ? 'Unlocked.' : 'Locked.'}`);
+    return c;
+  }));
+}
+
+// The crowd: little monsters who pop up for big bets and boo when you fold
+const CROWD = {
+  ooh: ['oooOOOH', 'whoa', 'GET IT', 'no way', 'lucky…'],
+  gasp: ['oof', 'yikes', 'ouch', 'big oof', 'rip'],
+  boo: ['BOO', 'booo', 'coward', 'weak', 'lame'],
+};
+function crowdReact(kind) {
+  if (!goofShows() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  ui.goofFx.querySelectorAll('.gfx-crowd').forEach(el => el.remove());
+  const row = document.createElement('div');
+  row.className = 'gfx-crowd ' + kind;
+  const heads = ['👾', '👹', '🧟', '👽', '🤡', '👺'].sort(() => Math.random() - 0.5).slice(0, 4);
+  heads.forEach((h, i) => {
+    const m = document.createElement('div');
+    m.className = 'gc-m';
+    m.innerHTML = '<i></i><span></span>';
+    m.querySelector('i').textContent = pick(CROWD[kind]);
+    m.querySelector('span').textContent = h;
+    m.style.animationDelay = i * 90 + 'ms';
+    row.appendChild(m);
+  });
+  ui.goofFx.appendChild(row);
+  setTimeout(() => row.remove(), 2600);
+}
+
+// The fake hot streak: a banner that lies to you
+function fakeStreak() {
+  if (!goofShows()) return;
+  const g = goof();
+  g.fakes++;
+  g.fakeAt = Date.now();
+  const b = document.createElement('div');
+  b.className = 'gfx-hot';
+  b.innerHTML = '<b>🔥 HOT STREAK! 🔥</b><span>You’re on fire!</span>';
+  ui.goofFx.appendChild(b);
+  buzz([10, 30, 10]);
+  setTimeout(() => {
+    b.classList.add('lie');
+    b.querySelector('b').textContent = 'lol no';
+    b.querySelector('span').textContent = `You’ve lost ${g.lossRun} in a row.`;
+    dealerSay(pick(['Got you.', 'Did you believe that? Aw.', 'The banner lied. So do I.', 'Hot streak. Of losses.']), 'laugh');
+  }, 1300);
+  setTimeout(() => b.remove(), 3400);
+  checkAch();
+  statsSave();
+}
+
+// The walk of shame: Security walks you out the front doors, with a sad trombone
+function sadTrombone() {
+  const vol = volumeGet();
+  if (!vol) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = sadTrombone.ac || (sadTrombone.ac = new AC());
+    if (ac.state === 'suspended') ac.resume();
+    const t0 = ac.currentTime + 0.05;
+    [[311, 0, 0.45], [294, 0.5, 0.45], [277, 1.0, 0.45], [262, 1.5, 1.3]].forEach(([f, at, len], i) => {
+      const o = ac.createOscillator(), gn = ac.createGain(), lp = ac.createBiquadFilter();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f, t0 + at);
+      if (i === 3) { const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 6; lg.gain.value = 7; lfo.connect(lg).connect(o.frequency); lfo.start(t0 + at + 0.2); lfo.stop(t0 + at + len); }
+      lp.type = 'lowpass'; lp.frequency.value = 1100;
+      gn.gain.setValueAtTime(0, t0 + at);
+      gn.gain.linearRampToValueAtTime(0.18 * vol, t0 + at + 0.05);
+      gn.gain.setValueAtTime(0.18 * vol, t0 + at + len - 0.12);
+      gn.gain.linearRampToValueAtTime(0, t0 + at + len);
+      o.connect(lp).connect(gn).connect(ac.destination);
+      o.start(t0 + at); o.stop(t0 + at + len + 0.05);
+    });
+  } catch (e) { /* no sound here */ }
+}
+function walkOfShame() {
+  return new Promise(resolve => {
+    const w = document.createElement('div');
+    w.className = 'gfx-shame';
+    w.innerHTML = '<div class="gs-title">WALK OF SHAME</div><div class="gs-hall"><span class="gs-door" aria-hidden="true">🚪<small>EXIT</small></span><span class="gs-pair" aria-hidden="true"><i>💂</i><i>🚶</i></span></div><div class="gs-sub">wah… wah… wah… waaahhh</div>';
+    ui.goofFx.appendChild(w);
+    sadTrombone();
+    buzz([40, 120, 40, 120, 40, 120, 200]);
+    setTimeout(() => { w.classList.add('out'); }, 3000);
+    setTimeout(() => { w.remove(); resolve(); }, 3500);
+  });
+}
+
+// The judgmental ATM: every daily bonus comes with a receipt
+const ATM_MEMOS = [
+  'Here’s $1,000. Your mom would be so proud. (She would not.)',
+  'Withdrawal approved. Dignity: insufficient funds.',
+  'Fun fact: this is the most money you’ll have all day.',
+  'We’ve pre-printed tomorrow’s receipt to save time.',
+  'Please gamble responsibly. Lol. Anyway.',
+  'This ATM has seen things. Mostly you.',
+  'Daily reminder: the house always wins. Here’s more for the house.',
+  'Tip: a savings account is like a slot machine that never pays big, but never takes it either.',
+];
+function atmReceipt() {
+  const g = goof();
+  g.atms++;
+  g.bonusAt = Date.now();
+  statsSave();
+  const now = new Date();
+  const lines = [
+    ['CASINO SIMULATOR ATM #013', ''],
+    [now.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }), now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })],
+    ['', ''],
+    ['WITHDRAWAL', '$1,000.00'],
+    ['FEE', '1 DIGNITY'],
+    ['AVAILABLE BALANCE', wallet.ready ? moneyFull(wallet.balance) : '—'],
+    ['DIGNITY BALANCE', 'INSUFFICIENT'],
+    ['VISITS THIS LIFETIME', String(g.atms)],
+  ];
+  const slip = document.getElementById('atm-slip');
+  slip.replaceChildren(...lines.map(([a, b]) => { const r = document.createElement('div'); r.className = 'atm-row'; r.innerHTML = '<span></span><span></span>'; r.children[0].textContent = a; r.children[1].textContent = b; return r; }));
+  const memo = document.createElement('p');
+  memo.className = 'atm-memo';
+  memo.textContent = pick(ATM_MEMOS);
+  slip.appendChild(memo);
+  const bars = document.createElement('div');
+  bars.className = 'atm-bars';
+  bars.setAttribute('aria-hidden', 'true');
+  slip.appendChild(bars);
+  ui.goofAtm.hidden = false;
+  syncLock();
+  checkAch();
+}
+
+// The pit boss on the floor slow-claps a big loss (lab/floor.js asks when the floor opens)
+function pitBossClap() {
+  const g = goof();
+  if (!signedIn() || !g.bigLossAt || g.clapAt >= g.bigLossAt || Date.now() - g.bigLossAt > 30 * 60 * 1000) return null;
+  g.clapAt = Date.now();
+  g.claps++;
+  statsSave();
+  const line = pick([`“Bravo. Truly. ${moneyFull(g.bigLoss)}, gone.”`, `“I’ve never seen anyone lose ${moneyFull(g.bigLoss)} with such confidence.”`, '“Encore! Please. We need the money.”', '“That was art. Expensive art.”']);
+  setTimeout(() => { toast(`👏 The pit boss slow-claps. ${line}`); checkAch(); }, 2400);
+  return line;
+}
+
+// Sharky's loans: 100% interest an hour, capped at 3x. A goon follows you once it's late.
+const loan = () => goofSrv.loan;
+const loanLate = () => !!(loan() && Date.now() - loan().at >= 60 * 60 * 1000);
+function loanOwedNow() {
+  const l = loan();
+  if (!l) return 0;
+  return Math.round((l.p * Math.min(3, 1 + Math.floor(Math.max(0, Date.now() - l.at) / 3600000)) - (l.paid || 0)) * 100) / 100;
+}
+const SHARK_LINES = ['No credit check. No questions. Some kneecaps.', 'You look trustworthy. Ish.', 'Interest is a state of mind. Mine is greed.', 'I’m not a monster. Well. Look at me. But financially, no.', 'Sign here. And here. And on your soul, here.'];
+let sharkTick = 0;
+function renderShark() {
+  clearInterval(sharkTick);
+  if (app.view !== 'shark') return;
+  const box = document.getElementById('shark-card');
+  const l = loan();
+  const say = document.getElementById('shark-say');
+  if (!say.dataset.on) { say.textContent = l ? (loanLate() ? 'You’re late. My associate is keeping an eye on you.' : 'Tick tock. Interest doesn’t sleep. Neither do I.') : pick(SHARK_LINES); say.dataset.on = '1'; }
+  if (l) {
+    const owed = loanOwedNow();
+    const capped = Date.now() - l.at >= 2 * 3600000;
+    const next = l.at + (Math.floor((Date.now() - l.at) / 3600000) + 1) * 3600000 - Date.now();
+    const canPay = wallet.ready && wallet.balance >= 0.01;
+    box.innerHTML = `<div class="sk-owe"><span>You owe</span><b>${moneyFull(owed)}</b></div><p class="fine sk-next"></p><button class="btn primary block" id="sk-pay"></button><p class="fine sk-borrowed"></p>`;
+    box.querySelector('.sk-next').textContent = capped ? 'It stops growing at 3x. Even I have limits.' : `Goes up by ${moneyFull(l.p)} in ${mmss(next)}.`;
+    const b = box.querySelector('#sk-pay');
+    b.textContent = !canPay ? 'You have nothing to pay with' : wallet.balance >= owed ? `Pay it all back · ${moneyFull(owed)}` : `Pay what you’ve got · ${moneyFull(Math.floor(wallet.balance * 100) / 100)}`;
+    b.disabled = goofBusy || !canPay;
+    b.addEventListener('click', sharkRepay);
+    box.querySelector('.sk-borrowed').textContent = `Borrowed ${moneyFull(l.p)}${l.paid ? ` · paid ${moneyFull(l.paid)} so far` : ''}.`;
+    sharkTick = setInterval(() => { if (app.view === 'shark' && !goofBusy) renderShark(); else clearInterval(sharkTick); }, 1000);
+  } else {
+    box.innerHTML = '<h2>Borrow</h2><div class="sk-opts"></div><p class="fine">100% interest per hour. Compounding vibes. Stops at 3x.</p>';
+    const opts = box.querySelector('.sk-opts');
+    for (const amt of [500, 1000, 2500]) {
+      const b = document.createElement('button');
+      b.className = 'btn block';
+      b.innerHTML = `<b>${moneyFull(amt)}</b><small>Owe ${moneyFull(amt * 2)} in an hour</small>`;
+      b.disabled = goofBusy;
+      b.addEventListener('click', () => sharkBorrow(amt));
+      opts.appendChild(b);
+    }
+  }
+}
+async function sharkBorrow(amt) {
+  if (goofBusy) return;
+  buzz(8);
+  const d = await goofApi({ act: 'borrow', amount: amt });
+  if (d.ok) {
+    const g = goof();
+    g.loans++;
+    statsSave();
+    checkAch();
+    document.getElementById('shark-say').textContent = pick(['Pleasure doing business. Mine, mostly.', 'The clock starts now.', 'Spend it wisely. You won’t.']);
+    toast(`🦈 +${moneyFull(amt)}. Sharky will be in touch.`);
+    brokeCheck(false);
+  } else if (d.error === 'owing') toast('One loan at a time. Pay back the first one.');
+  else toast('Sharky’s not lending right now. Try again.');
+  render();
+}
+async function sharkRepay() {
+  if (goofBusy) return;
+  buzz(8);
+  const d = await goofApi({ act: 'repay' });
+  if (d.ok && d.cleared) {
+    const g = goof();
+    g.repaid++;
+    statsSave();
+    checkAch();
+    document.getElementById('shark-say').textContent = pick(['Paid in full. Your knees thank you.', 'We’re square. For now.', 'Pleasure. Come back when you’re desperate. So, tomorrow.']);
+    toast('🦵 Paid in full. Your kneecaps are safe.');
+  } else if (d.ok) {
+    document.getElementById('shark-say').textContent = 'That’s a start. A small, sad start.';
+    toast(`Paid ${moneyFull(d.pay)}. Still owe ${moneyFull(d.left)}.`);
+  } else if (d.error === 'broke') toast('You have nothing to pay with.');
+  else toast('Sharky didn’t take it. Try again.');
+  render();
+}
+
+// Count Spendula, your financial advisor: a review of your terrible numbers
+function renderAdvisor() {
+  const box = document.getElementById('st-advisor');
+  if (!box) return;
+  const g = goof();
+  const games = ['bj', 'rl', 'vp', 'bc', 'wr', 'tc', 'rd', 'pk', 'sl', 'cr'];
+  const wag = games.reduce((a, k) => a + (stats[k].wagered || 0), 0);
+  const net = Math.round(games.reduce((a, k) => a + (stats[k].net || 0), 0) * 100) / 100;
+  const drinks = Object.values(g.opened).reduce((a, n) => a + n, 0);
+  let grade = !wag ? 'N/A' : net >= 0 ? 'C' : net / wag > -0.05 ? 'D' : net / wag > -0.2 ? 'D-' : 'F';
+  if (wag && g.flips >= 5) grade += '-';
+  const lines = [];
+  if (!wag) lines.push('You haven’t bet anything yet. Honestly, my best client.');
+  else lines.push(`You’ve wagered ${moneyFull(wag)} and you’re ${net >= 0 ? 'up' : 'down'} ${moneyFull(Math.abs(net))}.${net >= 0 ? ' Suspicious. I’m auditing you.' : ''}`);
+  if (g.chases) lines.push(`You doubled your bet right after a loss ${num(g.chases)} time${g.chases === 1 ? '' : 's'}. That’s not a strategy. That’s a cry for help.`);
+  if (drinks) lines.push(`You spent money on ${num(drinks)} drink${drinks === 1 ? '' : 's'} made of battery acid and pond water.`);
+  if (g.bribes) lines.push(`You paid off security ${num(g.bribes)} time${g.bribes === 1 ? '' : 's'}. That’s called a recurring expense.`);
+  if (loan()) lines.push(`You owe a shark ${moneyFull(loanOwedNow())}. An actual shark.`);
+  if (g.flips) lines.push(`Furniture damages: ${num(g.flips)} table${g.flips === 1 ? '' : 's'}.`);
+  document.getElementById('adv-grade').textContent = grade;
+  document.getElementById('adv-lines').replaceChildren(...lines.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  if (!box.dataset.tip) box.dataset.tip = pick(['My professional advice: stop.', 'Diversify. Lose money at different games.', 'I’d say invest in index funds, but you’d bet them on red.', 'Have you tried not doing that?', 'My fee is $0. You can’t afford more.']);
+  document.getElementById('adv-tip').textContent = `“${box.dataset.tip}”`;
+}
+
 function render() {
   const v = app.view;
   if (app.lastView !== v) { if (app.lastView) gameLeft(app.lastView); app.lastView = v; }
   ui.home.hidden = v !== 'home';
   ui.barView.hidden = v !== 'bar';
+  ui.trophiesView.hidden = v !== 'trophies';
+  ui.sharkView.hidden = v !== 'shark';
   ui.settingsView.hidden = v !== 'settings';
   ui.titleView.hidden = v !== 'title';
   ui.accountView.hidden = v !== 'account';
@@ -8220,6 +8690,7 @@ function render() {
     : v === 'table' ? (app.solo ? 'Blackjack' : 'Rooms')
     : v === 'learn' ? (app.learnBack ? app.learnBack.label : app.learnId ? 'How to play' : 'Profile')
     : v === 'history' ? 'Stats'
+    : v === 'trophies' ? 'Profile'
     : 'Casino';
   ui.helpBtn.hidden = !HELP_FOR[v] && v !== 'arcadegame';
   ui.barTitle.hidden = v !== 'table' || !!seat;
@@ -8228,6 +8699,8 @@ function render() {
   brokeCheck(false);
   goofRender();
   if (v === 'bar') renderBar();
+  if (v === 'trophies') renderTrophies();
+  if (v === 'shark') renderShark(); else { clearInterval(sharkTick); delete document.getElementById('shark-say').dataset.on; }
   if (v === 'profile' || v === 'stats') renderGoofCards();
   if (tour.on && (v !== 'floor' || fl.lobby)) { tour.on = false; document.getElementById('tour').hidden = true; }   // the floor's tour, left unfinished: it shows again next time
   ui.homeBtn.hidden = v === 'floor';   // the floor is home: the HUD's 2D button leads out
@@ -8869,6 +9342,7 @@ ui.homeBtn.addEventListener('click', () => {
   if (app.view === 'table') { go('blackjack'); return; }
   if (app.view === 'arcadegame') { go('arcade'); return; }
   if (app.view === 'history') { go('stats'); return; }
+  if (app.view === 'trophies') { go('profile'); return; }
   if (app.view === 'settings' || app.view === 'account') { go('profile'); return; }
   if (app.hub && (app.view === 'profile' || app.view === 'stats')) { app.hub = false; go('floor'); return; }
   if (app.view === 'learn') {
@@ -8903,6 +9377,11 @@ document.getElementById('gk-coins').addEventListener('click', () => goofEarn('co
 document.getElementById('gk-shoes').addEventListener('click', () => goofEarn('shoes'));
 document.getElementById('gl-ok').addEventListener('click', () => { ui.goofLvl.hidden = true; syncLock(); });
 document.getElementById('bar-tile').addEventListener('click', () => { buzz(5); go('bar'); });
+document.getElementById('shark-tile').addEventListener('click', () => { buzz(5); go('shark'); });
+document.getElementById('gk-shark').addEventListener('click', () => { buzz(5); go('shark'); });
+document.getElementById('pf-trophies').addEventListener('click', () => { buzz(4); go('trophies'); });
+document.getElementById('atm-ok').addEventListener('click', () => { ui.goofAtm.hidden = true; syncLock(); });
+ui.gdGoon.addEventListener('click', () => toast('🦍 A goon is following you. Pay Sharky back and he’ll leave.'));
 setInterval(() => { if (!ui.goofRow.hidden) goofRender(); }, 30000);   // rage cools off as you sit there
 ui.flSheetClose.addEventListener('click', flPopClose);
 ui.flSheet.addEventListener('click', e => { if (e.target === ui.flSheet) flPopClose(); });

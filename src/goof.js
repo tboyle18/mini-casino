@@ -9,12 +9,15 @@
 //   dishes  dish-washing shifts done that day
 //   coinsAt when you last searched under the slot machines
 //   shoes   the day you last sold your shoes
+//   loan    { p, at, paid }  what you borrowed from the loan shark, when, and how much you've paid
 //
 // POST { act: 'buy', item }      buy one bar item
 // POST { act: 'open', item }     take one out of your inventory (equip a drink, light a candy
 //                                cigarette, stick on the mustache): the page counts the sips
 // POST { act: 'bribe' }          pay the guard to let you back in
 // POST { act: 'earn', kind, day } dishes, coins or shoes: only when you're broke
+// POST { act: 'borrow', amount } borrow from the loan shark (one loan at a time)
+// POST { act: 'repay' }          pay him back, as much as you have
 
 import { note } from './play.js';
 
@@ -31,11 +34,13 @@ export const BAR = {
   'candy-cigs': 20,
   mustache: 100,
   'rabbit-foot': 77,
+  'lucky-penny': 7,
+  'blessed-chip': 50,
 };
 const BAR_NAMES = {
   'battery-acid': 'Battery Acid', sludge: 'Acidic Sludge', 'expired-milk': 'Expired Milk Shot', 'jet-fuel': 'Jet Fuel Espresso',
   'liquid-regret': 'Liquid Regret', 'pond-water': 'Pond Water Spritzer', 'candy-cigs': 'Candy Cigarettes', mustache: 'Fake Mustache',
-  'rabbit-foot': '"Lucky" Rabbit\'s Foot',
+  'rabbit-foot': '"Lucky" Rabbit\'s Foot', 'lucky-penny': '"Lucky" Penny', 'blessed-chip': '"Blessed" Chip',
 };
 export const BRIBE_BASE = 250;
 export const BRIBE_MAX = 64000;
@@ -44,6 +49,10 @@ export const BROKE = 1;              // under $1 you can't make the smallest bet
 export const DISHES_PAY = 40, DISHES_PER_DAY = 5;
 export const COINS_EVERY = 5 * 60 * 1000;
 export const SHOES_PAY = 150;
+// The loan shark: 100% interest an hour on what you borrowed, capped at 3x (even he has limits)
+export const LOANS = [500, 1000, 2500];
+export const LOAN_HOUR = 60 * 60 * 1000;
+export const loanOwed = (l, now) => r2(l.p * Math.min(3, 1 + Math.floor(Math.max(0, now - l.at) / LOAN_HOUR)) - (l.paid || 0));
 
 const validDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 
@@ -66,6 +75,7 @@ export function goofView(w) {
     dishes: g.dishes || 0,
     coinsAt: g.coinsAt || 0,
     shoes: g.shoes || '',
+    loan: g.loan ? { p: g.loan.p, at: g.loan.at, paid: g.loan.paid || 0, owed: loanOwed(g.loan, Date.now()) } : null,
   };
 }
 
@@ -130,6 +140,27 @@ export function goofAct(w, body, now, randInt) {
     w.balance = r2(w.balance + pay);
     note(w, pay, line, now);
     return { kind: body.kind, pay };
+  }
+  if (act === 'borrow') {
+    const amt = Number(body.amount);
+    if (!LOANS.includes(amt)) throw new GoofError('bad_amount');
+    if (g.loan) throw new GoofError('owing', { owed: loanOwed(g.loan, now) });
+    g.loan = { p: amt, at: now, paid: 0 };
+    w.balance = r2(w.balance + amt);
+    note(w, amt, 'Loan from Sharky', now);
+    return { amount: amt };
+  }
+  if (act === 'repay') {
+    if (!g.loan) throw new GoofError('no_loan');
+    const owed = loanOwed(g.loan, now);
+    const pay = r2(Math.min(owed, Math.floor(w.balance * 100) / 100));
+    if (!(pay > 0)) throw new GoofError('broke', { owed });
+    w.balance = r2(w.balance - pay);
+    g.loan.paid = r2((g.loan.paid || 0) + pay);
+    note(w, -pay, 'Paid back Sharky', now);
+    const left = r2(owed - pay);
+    if (left <= 0) delete g.loan;
+    return { pay, left: Math.max(0, left), cleared: left <= 0 };
   }
   throw new GoofError('bad_act');
 }
