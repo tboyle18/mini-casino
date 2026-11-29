@@ -37,6 +37,9 @@ you submit**. Web changes go live without App Review; only native changes need a
    - Support URL: https://mini-casino.boyletb8.workers.dev/support.html
 5. **Age rating**: answer "Frequent/Intense" for Simulated Gambling. That makes it 18+, which
    matches the in-app age check. No real-money gambling, no purchases, no contests.
+   Also answer "Infrequent/Mild" for Alcohol, Tobacco, or Drug Use or References: the bar
+   serves joke drinks (Battery Acid, Liquid Regret) and candy cigarettes, bought with play money.
+   And "Infrequent/Mild" for Cartoon or Fantasy Violence: you can flip a table when you rage.
 6. **App Privacy** questions (match the privacy manifest):
    - Data collected: Name, Email Address, User ID, Gameplay Content.
    - All linked to the user, used for App Functionality only, and none used for tracking.

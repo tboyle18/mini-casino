@@ -8,7 +8,8 @@
 //   of the 2D game screens). Returns { react(mood), dispose() }.
 //
 // who: 'gary' (blackjack: three eyes, green visor), 'vlad' (roulette: one huge eye, top hat,
-// noodle neck), 'unit' (the machines: a dented robot), 'duchess' (baccarat: beehive, pearls).
+// noodle neck), 'unit' (the machines: a dented robot), 'duchess' (baccarat: beehive, pearls);
+// on the floor, 'zed' (the bartender: a zombie in a bow tie) and 'penny' (the cashier).
 
 import * as THREE from 'three';
 
@@ -20,6 +21,12 @@ const LOOKS = {
     eyes: [[0, 0.07, 0.13]], mouth: 0.09, hat: 'top', tie: 0xd23a3a, stache: true },
   unit: { skin: 0x9aa7b4, suit: 0x3a4250, vest: 0x56606e, head: [0.3, 0.26, 0.26], neck: 0.05, box: true,
     eyes: [[-0.08, 0.05, 0.06], [0.09, 0.06, 0.05]], mouth: 0.14, hat: 'antenna', tie: 0x47d3ff },
+  // the bartender on the casino floor: a zombie in a white shirt and black bow tie
+  zed: { skin: 0x9bb58a, suit: 0xf2efe6, vest: 0x1b1b1b, head: [0.3, 0.32, 0.28], neck: 0.06,
+    eyes: [[-0.11, 0.08, 0.085], [0.12, 0.04, 0.05]], mouth: 0.16, hat: '', tie: 0x111111 },
+  // the cashier on the casino floor: an orange teller with a green visor and a moustache
+  penny: { skin: 0xff9a4a, suit: 0x2a2a44, vest: 0x2a2a44, head: [0.36, 0.26, 0.28], neck: 0.04,
+    eyes: [[-0.15, 0.06, 0.07], [0.15, 0.06, 0.07]], mouth: 0.13, hat: 'visor', tie: 0xe9b949, stache: true },
   duchess: { skin: 0xf2a3b8, suit: 0x5a1f4a, vest: 0x5a1f4a, head: [0.38, 0.24, 0.28], neck: 0.03,
     eyes: [[-0.09, 0.05, 0.035], [0.09, 0.05, 0.035]], mouth: 0.12, hat: 'beehive', tie: 0xffffff, pearls: true },
 };

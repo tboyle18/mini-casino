@@ -587,8 +587,6 @@
   /* All games: the grid icon with its name beside it, so it reads as the way to every game */
   .fl-btn.fl-wide { display: inline-flex; gap: 8px; width: auto; padding: 0 16px 0 13px; border-radius: 14px; font: 800 13px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
   .fl-btn.fl-wide svg { width: 20px; height: 20px; }
-  .fl-to2d { margin-top: 6px; }
-  .fl-to2d .sl-icon { font: 800 15px/1 var(--font-display); color: #f0e6d0; background: rgba(240, 230, 208, .12); }
   .fl-av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#f6eedc, #ddcfae); color: #2b2418; font: 800 17px/1 var(--font-display); }
   .fl-av svg { width: 20px; height: 20px; }
   /* All games: its own labelled button under the round ones, so it doesn't blend in */
@@ -1916,7 +1914,7 @@
     <div class="ag-stage" id="fl-stage"><div class="hud fl-hud">
       <div class="fl-btns">
         <button class="fl-btn" id="fl-acct" aria-label="Your account"><span class="fl-av" id="fl-av"></span></button>
-        <button class="fl-btn fl-wide" id="fl-go" aria-label="All games, or switch to 2D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>All games</span></button>
+        <button class="fl-btn fl-wide" id="fl-go" aria-label="Back to catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back to catalog</span></button>
         <button class="fl-btn" id="fl-lb" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/></svg></button>
       </div>
       <button class="fl-all fl-undo" id="fl-undo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span></span></button>
@@ -6335,9 +6333,9 @@ function arcClose() {
    to sit, and its own screen opens. From a seat, the top bar's Floor button stands you back
    up on the floor, and its arrows glide you through the floor into the next seat. */
 const FLOOR_ORDER = ['table', 'threecard', 'war', 'reddog', 'roulette', 'baccarat', 'poker', 'slots', 'plinko', 'crash', 'cashier'];   // as lab/floor.js lays them out
-const FLOOR_NAME = { table: 'Blackjack', threecard: 'Three Card', war: 'Casino War', reddog: 'Red Dog', roulette: 'Roulette', baccarat: 'Baccarat', poker: 'Video Poker', slots: 'Slot Machines', plinko: 'Duck Drop', crash: 'Duck Rocket', cashier: 'Cashier' };
-const FLOOR_GO = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcade-slots', plinko: 'arcade-plinko', crash: 'arcade-crash', cashier: 'stats' };
-const FLOOR_TARGET = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcadegame', plinko: 'arcadegame', crash: 'arcadegame', cashier: 'stats' };   // route()'s view for each
+const FLOOR_NAME = { table: 'Blackjack', threecard: 'Three Card', war: 'Casino War', reddog: 'Red Dog', roulette: 'Roulette', baccarat: 'Baccarat', poker: 'Video Poker', slots: 'Slot Machines', plinko: 'Duck Drop', crash: 'Duck Rocket', cashier: 'Cashier', bar: 'The Bar' };
+const FLOOR_GO = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcade-slots', plinko: 'arcade-plinko', crash: 'arcade-crash', cashier: 'stats', bar: 'bar' };
+const FLOOR_TARGET = { table: 'solo', threecard: 'threecard', war: 'war', reddog: 'reddog', roulette: 'roulette', baccarat: 'baccarat', poker: 'poker', slots: 'arcadegame', plinko: 'arcadegame', crash: 'arcadegame', cashier: 'stats', bar: 'bar' };   // route()'s view for each
 const FLOOR_VIEW = { ...FLOOR_TARGET, table: 'table' };   // app.view while you're at each one
 const fl = { inst: null, loading: false, token: 0, start: null, lobby: null };   // lobby: the one station shown, or null for the whole floor
 // The catalog's games, by the floor station that plays them
@@ -6457,41 +6455,6 @@ function floorDrop() {
    The cards are moved into the popup while it's open and put back when it closes, so they
    keep working exactly as they do on their own tabs. */
 const flPop = { kind: '', moved: [] };
-// The Tables list: every station on the floor, one tap to go straight to its seat
-const FLOOR_ICON = { table: '🂡', threecard: '♣️', war: '⚔️', reddog: '🐶', roulette: '🎡', baccarat: '💎', poker: '🃏', slots: '🎰', plinko: '🦆', crash: '🚀', cashier: '💰' };
-const FLOOR_GROUPS = [['Table games', ['table', 'threecard', 'war', 'reddog', 'roulette', 'baccarat']], ['Machines', ['poker', 'slots', 'plinko', 'crash']], ['', ['cashier']]];
-function floorGoList() {
-  const here = fl.inst && fl.inst.at ? fl.inst.at() : '';
-  const out = [];
-  const h = document.createElement('h2');
-  h.textContent = 'All games';
-  out.push(h);
-  for (const [label, ids] of FLOOR_GROUPS) {
-    if (label) { const l = document.createElement('div'); l.className = 'section-label'; l.textContent = label; out.push(l); }
-    const grid = document.createElement('div');
-    grid.className = ids.length === 4 ? 'fl-go two' : 'fl-go';
-    for (const id of ids) {
-      const b = document.createElement('button');
-      b.className = (id === here ? 'here' : '') + (id === 'cashier' ? ' wide' : '');
-      const em = document.createElement('span'); em.className = 'em'; em.textContent = FLOOR_ICON[id]; em.setAttribute('aria-hidden', 'true');
-      const nm = document.createElement('span'); nm.textContent = id === 'cashier' && bonusReady() ? 'Cashier · collect $1,000' : FLOOR_NAME[id];
-      b.append(em, nm);
-      b.setAttribute('aria-label', `Go to ${FLOOR_NAME[id]}`);
-      b.addEventListener('click', () => { if (id === 'slots') { flPopOpen('slots'); return; } flPopClose();
-        if (id === 'cashier' && bonusReady()) { claimDaily('cashier'); return; }   // just pay it: no trip across the floor
-        if (fl.inst && fl.inst.jumpTo) fl.inst.jumpTo(id); });
-      grid.appendChild(b);
-    }
-    out.push(grid);
-  }
-  // The same games in 2D: flat screens, quicker to load
-  const two = document.createElement('button');
-  two.className = 'stats-link fl-to2d';
-  two.innerHTML = '<span class="sl-icon" aria-hidden="true">2D</span><span class="sl-text"><b>Switch to 2D</b><span>The same games and wallet, on flat screens</span></span><span class="sl-go" aria-hidden="true">›</span>';
-  two.addEventListener('click', () => { flPopClose(); if (signedIn()) { buzz(6); go('home'); } else floorAsk('home'); });
-  out.push(two);
-  return out;
-}
 /* The slot machines: pick one and you're walked to the seat and it starts. They all play the
    same game; each has its own name, colours and reel symbols. */
 let slotMachines = null;
@@ -6560,7 +6523,7 @@ function maybeBonusPop() {
 }
 function flPopOpen(kind) {
   flPopClose();
-  const nodes = kind === 'bonus' ? bonusCard() : kind === 'slots' ? slotPickCard() : floorGoList();
+  const nodes = kind === 'bonus' ? bonusCard() : slotPickCard();
   flPop.moved = [];
   flPop.kind = kind;
   ui.flSheetBody.replaceChildren(...nodes);
@@ -6588,7 +6551,6 @@ function renderFloorHud() {
   ui.flWelcome.hidden = !cloud.ready || signedIn();
   maybeTour();
   maybeBonusPop();
-  ui.flGo.classList.toggle('nudge', bonusReady());   // today's bonus is waiting at the cashier
   feedLoad();
   ui.flAcct.setAttribute('aria-label', name ? `Your account: ${name}` : 'Your account: sign in');
 }
@@ -7390,9 +7352,9 @@ function maybeTour() {
     const arrows = ui.flControls.querySelectorAll('.fl-arrow'), sit = ui.flControls.querySelector('.primary');
     if (!arrows.length || !sit) return;   // the floor hasn't loaded yet, or they're seated
     tour.steps = [
-      { el: ui.flControls, text: 'Tap the arrows, or swipe across the room, to glide from table to table.' },
-      { el: sit, text: 'When a game you like is in front of you, tap Sit down to play it.' },
-      { el: ui.flGo, text: 'All games jumps straight to any table, or switches to the 2D casino. The cashier pays a free bonus every day.' },
+      { el: ui.flControls, text: 'Tap the arrows, or swipe across the room, to go between the bar and the cashier.' },
+      { el: sit, text: 'Order something ridiculous at the bar. The cashier pays a free bonus every day.' },
+      { el: ui.flGo, text: 'The games are in the catalog. This takes you back to it.' },
       { el: ui.flAcct.parentNode, text: 'Your profile and settings, and the leaderboard, live up here too.' },
     ];
     tour.on = true;
@@ -8926,7 +8888,7 @@ ui.flAcct.addEventListener('click', () => { buzz(6); app.hub = true; go('profile
 ui.flLb.addEventListener('click', () => { buzz(6); lb.board = 'week'; app.hub = true; go('stats'); });
 ui.pfVol.addEventListener('input', () => volumeSet(ui.pfVol.value / 100));
 ui.acPass.addEventListener('submit', changePassword);
-ui.flGo.addEventListener('click', () => flPopOpen('go'));
+ui.flGo.addEventListener('click', () => { buzz(5); go('home'); });   // the games live in the catalog
 ui.ttPlay.addEventListener('click', titlePlay);
 ui.gdRage.addEventListener('click', goofFlip);
 ui.gdSip.addEventListener('click', goofSip);
